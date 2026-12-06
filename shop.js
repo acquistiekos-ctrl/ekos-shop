@@ -59,10 +59,10 @@ async function product(slug){
   s.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Product',name:p.name,description:p.short_desc,sku:p.code||undefined,image:ims.map(u=>new URL(img(u),location.origin).href),brand:{'@type':'Brand',name:'EKOS Coatings'},
   offers:buyable.map(v=>({'@type':'Offer',sku:v.sku||undefined,priceCurrency:'EUR',price:v.price_net,priceSpecification:{'@type':'PriceSpecification',price:v.price_net,priceCurrency:'EUR',valueAddedTaxIncluded:false},availability:v.stock>0?'https://schema.org/InStock':'https://schema.org/OutOfStock',url:location.href}))});document.head.appendChild(s)}
  if(!buyable.length)return;
- const upd=()=>{const v=buyable.find(x=>x.id===$('#vs').value);$('#pp').innerHTML=(v.compare_at?`<s>${eur(v.compare_at)}</s>`:'')+eur(v.price_net)+' <small style="font-size:12px">IVA '+S.vat_rate+'% inclusa</small>';
+ const upd=()=>{const v=buyable.find(x=>x.id===$('#vs').value);if(v.image&&$('#mi'))$('#mi').src=img(v.image);$('#pp').innerHTML=(v.compare_at?`<s>${eur(v.compare_at)}</s>`:'')+eur(v.price_net)+' <small style="font-size:12px">IVA '+S.vat_rate+'% inclusa</small>';
   $('#av').textContent=v.stock>0?(v.stock>10?'Disponibile':'Disponibili: '+v.stock+' pz'):'Non disponibile';$('#add').disabled=v.stock<1;$('#qty').max=v.stock};
  $('#vs').onchange=upd;upd();
- $('#add').onclick=()=>{const v=buyable.find(x=>x.id===$('#vs').value),q=Math.max(1,parseInt($('#qty').value)||1);cart.add({...v,pname:p.name,pslug:p.slug,im:ims[0]||''},q);$('#am').innerHTML='<div class="msg">Aggiunto al carrello. <a href="#/carrello">Vai al carrello</a></div>'}}
+ $('#add').onclick=()=>{const v=buyable.find(x=>x.id===$('#vs').value),q=Math.max(1,parseInt($('#qty').value)||1);cart.add({...v,pname:p.name,pslug:p.slug,im:v.image||ims[0]||''},q);$('#am').innerHTML='<div class="msg">Aggiunto al carrello. <a href="#/carrello">Vai al carrello</a></div>'}}
 function totals(c,disc){
  const sub=c.reduce((a,i)=>a+i.price*i.qty,0),d=Math.min(disc||0,sub),free=S.free_shipping_over&&(sub-d)>=parseFloat(S.free_shipping_over),
  ship=c.length?(free?0:parseFloat(S.shipping_flat)):0,base=sub-d+ship,r=parseFloat(S.vat_rate)/100,vat=base-base/(1+r);return{sub,d,ship,vat,total:base}}
