@@ -58,3 +58,18 @@ ul.sp{padding-left:18px}.tabs{display:flex;gap:6px;margin-bottom:20px;flex-wrap:
 .card .im img{width:100%;height:100%;object-fit:contain;padding:8%}
 .hx h1{font-size:clamp(24px,3.3vw,38px)}
 .noimg{font:300 13px/1.6 Montserrat,Arial,sans-serif;letter-spacing:.36em;color:#b9bbb4;text-align:center}
+
+/* e-commerce header */
+.ann{background:var(--ink);color:#e9ebe6;display:flex;justify-content:center;gap:34px;padding:8px 16px;font:400 11px/1.4 Montserrat,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;flex-wrap:wrap}
+header.top .wrap{height:74px;gap:28px}
+header.top .search{flex:1;max-width:620px;display:flex;margin:0}
+header.top .search input{flex:1;height:44px;border:1px solid var(--line);border-right:0;padding:0 16px;background:#fff;font:400 14px Montserrat,Arial,sans-serif;border-radius:0}
+header.top .search button{height:44px;padding:0 22px;border:0;background:var(--ink);color:#fff;font:500 11px Montserrat,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+header.top nav{gap:26px;margin-left:0}header.top nav a{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:11px;position:relative}
+header.top nav #cartn{font-style:normal;background:var(--ink);color:#fff;border-radius:50%;min-width:20px;height:20px;line-height:20px;text-align:center;font-size:11px;letter-spacing:0}
+.catnav{border-top:1px solid var(--line);background:var(--paper)}.catnav .wrap{display:flex;gap:6px;height:auto;overflow-x:auto;white-space:nowrap;padding:0 24px}
+.catnav a{padding:13px 14px;font:500 11px Montserrat,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--ink);border-bottom:2px solid transparent}.catnav a:hover{border-color:var(--ink)}
+.card .qa{margin-top:12px;width:100%;border:1px solid var(--ink);background:var(--ink);color:#fff;padding:12px;font:500 11px Montserrat,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;text-align:center;display:block;transition:.2s}
+.card .qa:hover{background:#fff;color:var(--ink)}.card .qa.o{background:#fff;color:var(--ink)}.card .qa.o:hover{background:var(--ink);color:#fff}.card .qa.ok{background:#788675;border-color:#788675;color:#fff}
+.card .buy{margin-top:auto}.card .price{font-size:19px;font-weight:500}.card .price span,.card .price em{font-size:11px;font-weight:300;font-style:normal;color:var(--mut)}
+@media(max-width:800px){header.top .wrap{display:grid;grid-template-columns:1fr auto;gap:10px;padding:10px 16px;height:auto}header.top .search{grid-column:1/-1;order:3;max-width:none}header.top nav span{display:none}.ann span:nth-child(n+2){display:none}}
