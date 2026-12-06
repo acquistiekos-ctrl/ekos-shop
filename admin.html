@@ -1,0 +1,85 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Admin · EKOS Shop</title><link rel="stylesheet" href="shop.css">
+<style>.tabs button{background:var(--paper);border:1px solid var(--line);padding:9px 16px;font:inherit;font-size:12px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}.tabs button.on{background:var(--ink);color:#fff}
+.sm{padding:6px 12px;font-size:11px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}@media(max-width:800px){.g3{grid-template-columns:1fr}}textarea{min-height:70px}.vr{display:grid;grid-template-columns:1.2fr 1fr 1fr .7fr .7fr auto;gap:6px;margin-bottom:6px}</style></head><body>
+<header class="top"><div class="wrap"><b style="letter-spacing:.14em">EKOS · ADMIN SHOP</b><nav><a href="index.html">Vai allo shop</a><a href="#" id="lo">Esci</a></nav></div></header>
+<main class="wrap" id="app" style="padding-top:24px"></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script>
+const C=window.EKOS_SHOP,$=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>n==null?'—':Number(n).toLocaleString('it-IT',{style:'currency',currency:'EUR'});
+const slugify=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+if(!C.SUPABASE_URL){app.innerHTML='<div class="msg err">Compila config.js (vedi README).</div>'}
+const sb=C.SUPABASE_URL?supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY):null;
+let tab='prodotti',cats=[];
+async function boot(){
+ const {data:{session}}=await sb.auth.getSession();
+ if(!session){app.innerHTML=`<form class="box" id="li" style="max-width:380px"><h3>Accesso amministratore</h3><label>Email</label><input name="e" type="email" required><label>Password</label><input name="p" type="password" required><div id="m"></div><p><button class="btn">Accedi</button></p></form>`;
+  $('#li').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),{error}=await sb.auth.signInWithPassword({email:f.get('e'),password:f.get('p')});error?$('#m').innerHTML='<div class="msg err">Credenziali non valide</div>':boot()};return}
+ const {data:pr}=await sb.from('profiles').select('is_admin').eq('id',session.user.id).maybeSingle();
+ if(!pr?.is_admin){app.innerHTML='<div class="msg err">Questo account non è amministratore. Vedi README, passo "Diventa amministratore".</div>';return}
+ draw()}
+$('#lo').onclick=async e=>{e.preventDefault();await sb.auth.signOut();boot()};
+async function draw(){
+ const T=['prodotti','categorie','ordini','clienti','sconti','impostazioni'];
+ app.innerHTML=`<div class="tabs">${T.map(t=>`<button class="${t===tab?'on':''}" data-t="${t}">${t}</button>`).join('')}</div><div id="v"></div>`;
+ app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;draw()});
+ const {data}=await sb.from('categories').select('*').order('position').order('name');cats=data||[];
+ await ({prodotti,categorie,ordini,clienti,sconti,impostazioni})[tab]()}
+async function prodotti(){
+ const {data:ps}=await sb.from('products').select('*,variants(*),categories(name)').order('name');
+ $('#v').innerHTML=`<p><button class="btn sm" id="new">+ Nuovo prodotto</button> <button class="btn o sm" id="imp">Importa i 61 prodotti del sito</button> <input id="q" placeholder="Filtra…" style="max-width:240px;display:inline-block"></p><table class="t" id="pt"><tr><th>Nome</th><th>Categoria</th><th>Formati con prezzo</th><th>Stato</th><th></th></tr>${(ps||[]).map(p=>`<tr data-n="${esc(p.name.toLowerCase())}"><td>${esc(p.name)}</td><td>${esc(p.categories?.name||'')}</td><td>${(p.variants||[]).filter(v=>v.price_net!=null).length}/${(p.variants||[]).length}</td><td>${p.active?'Attivo':'Nascosto'}</td><td><button class="btn o sm" data-e="${p.id}">Modifica</button></td></tr>`).join('')}</table>`;
+ $('#q').oninput=e=>document.querySelectorAll('#pt tr[data-n]').forEach(r=>r.style.display=r.dataset.n.includes(e.target.value.toLowerCase())?'':'none');
+ $('#new').onclick=()=>edit({active:true,variants:[]});
+ document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>edit(ps.find(p=>p.id===b.dataset.e)));
+ $('#imp').onclick=async()=>{if(!confirm('Importare i prodotti del sito (senza prezzi)? I prodotti già presenti non vengono toccati.'))return;
+  const seed=await (await fetch('products-seed.json')).json();let cm={};
+  for(const n of [...new Set(seed.map(s=>s.category).filter(Boolean))]){let c=cats.find(x=>x.name===n);if(!c){const {data}=await sb.from('categories').insert({name:n,slug:slugify(n)}).select().single();c=data}cm[n]=c?.id}
+  const {data:ex}=await sb.from('products').select('slug');const have=new Set((ex||[]).map(x=>x.slug));
+  const rows=seed.filter(s=>!have.has(s.slug)).map(s=>({slug:s.slug,name:s.name,category_id:cm[s.category]||null,short_desc:s.short_desc,long_desc:s.long_desc,features:s.features,uses:s.uses,application:s.application,images:s.image?[s.image]:[],tds_url:s.tds_url||null,active:false}));
+  if(rows.length){const {error}=await sb.from('products').insert(rows);if(error)return alert(error.message)}
+  alert(rows.length+' prodotti importati come NASCOSTI: aggiungi formati e prezzi, poi attivali.');draw()}}
+async function upload(file,folder){const path=folder+'/'+Date.now()+'-'+slugify(file.name.replace(/\.[^.]+$/,''))+'.'+file.name.split('.').pop().toLowerCase();
+ const {error}=await sb.storage.from('shop').upload(path,file,{upsert:false});if(error){alert(error.message);return null}return sb.storage.from('shop').getPublicUrl(path).data.publicUrl}
+function edit(p){const L=a=>(a||[]).join('\n'),vs=p.variants||[];
+ $('#v').innerHTML=`<form class="box" id="pf"><h3>${p.id?'Modifica':'Nuovo'} prodotto</h3><div class="g3"><div><label>Nome</label><input name="name" value="${esc(p.name)}" required></div><div><label>Codice prodotto</label><input name="code" value="${esc(p.code)}"></div><div><label>Categoria</label><select name="category_id"><option value="">—</option>${cats.map(c=>`<option value="${c.id}" ${c.id===p.category_id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div></div>
+ <label>Descrizione breve</label><input name="short_desc" value="${esc(p.short_desc)}"><label>Descrizione tecnica completa</label><textarea name="long_desc" rows="5">${esc(p.long_desc)}</textarea>
+ <div class="g3"><div><label>Caratteristiche (una per riga)</label><textarea name="features">${esc(L(p.features))}</textarea></div><div><label>Destinazioni d'uso (una per riga)</label><textarea name="uses">${esc(L(p.uses))}</textarea></div><div><label>Modalità di applicazione (una per riga)</label><textarea name="application">${esc(L(p.application))}</textarea></div></div>
+ <div class="g3"><div><label>Scheda tecnica PDF (URL)</label><input name="tds_url" value="${esc(p.tds_url)}"><input type="file" accept=".pdf" data-up="tds_url"></div><div><label>Scheda di sicurezza PDF (URL)</label><input name="sds_url" value="${esc(p.sds_url)}"><input type="file" accept=".pdf" data-up="sds_url"></div><div><label>Foto (un URL per riga)</label><textarea name="images">${esc(L(p.images))}</textarea><input type="file" accept="image/*" multiple data-up="images"></div></div>
+ <div class="g3"><div><label>Titolo SEO</label><input name="seo_title" value="${esc(p.seo_title)}"></div><div><label>Meta description</label><input name="seo_desc" value="${esc(p.seo_desc)}"></div><div><label>Trasporto particolare € (opz.)</label><input name="special_shipping" type="number" step="0.01" value="${esc(p.special_shipping)}"></div></div>
+ <p><label style="display:inline"><input type="checkbox" name="active" ${p.active?'checked':''} style="width:auto"> Attivo (visibile)</label> &nbsp; <label style="display:inline"><input type="checkbox" name="featured" ${p.featured?'checked':''} style="width:auto"> In evidenza</label> &nbsp; <label style="display:inline"><input type="checkbox" name="is_new" ${p.is_new?'checked':''} style="width:auto"> Novità</label> &nbsp; <label style="display:inline"><input type="checkbox" name="bestseller" ${p.bestseller?'checked':''} style="width:auto"> Più venduto</label></p>
+ <h3>Formati e prezzi (prezzo IVA esclusa; senza prezzo = non acquistabile)</h3><div id="vl">${vs.map(v=>vrow(v)).join('')}</div><button type="button" class="btn o sm" id="av">+ Formato</button>
+ <p style="margin-top:20px"><button class="btn">Salva</button> <button type="button" class="btn o" id="bk">Annulla</button> ${p.id?'<button type="button" class="btn o" id="del" style="float:right">Elimina</button>':''}</p><div id="em"></div></form>`;
+ $('#av').onclick=()=>$('#vl').insertAdjacentHTML('beforeend',vrow({}));$('#bk').onclick=draw;
+ document.querySelectorAll('[data-up]').forEach(i=>i.onchange=async()=>{const k=i.dataset.up;for(const f of i.files){const u=await upload(f,k==='images'?'foto':'schede');if(!u)continue;const t=document.querySelector(`[name=${k}]`);t.value=k==='images'?(t.value?t.value+'\n':'')+u:u}});
+ if($('#del'))$('#del').onclick=async()=>{if(confirm('Eliminare il prodotto?')){await sb.from('products').delete().eq('id',p.id);draw()}};
+ $('#pf').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),ln=s=>(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
+  const row={name:f.name,slug:p.slug||slugify(f.name),code:f.code||null,category_id:f.category_id||null,short_desc:f.short_desc,long_desc:f.long_desc,features:ln(f.features),uses:ln(f.uses),application:ln(f.application),images:ln(f.images),tds_url:f.tds_url||null,sds_url:f.sds_url||null,seo_title:f.seo_title||null,seo_desc:f.seo_desc||null,special_shipping:f.special_shipping||null,active:!!f.active,featured:!!f.featured,is_new:!!f.is_new,bestseller:!!f.bestseller};
+  let id=p.id,r=id?await sb.from('products').update(row).eq('id',id):await sb.from('products').insert(row).select().single();
+  if(r.error)return $('#em').innerHTML='<div class="msg err">'+esc(r.error.message)+'</div>';if(!id)id=r.data.id;
+  const rows=[...document.querySelectorAll('.vr')].map((d,k)=>({id:d.dataset.id||undefined,product_id:id,label:d.querySelector('[name=l]').value.trim(),sku:d.querySelector('[name=s]').value||null,price_net:d.querySelector('[name=p]').value===''?null:+d.querySelector('[name=p]').value,compare_at:d.querySelector('[name=c]').value===''?null:+d.querySelector('[name=c]').value,stock:+d.querySelector('[name=k]').value||0,position:k,active:true})).filter(x=>x.label);
+  const keep=rows.filter(x=>x.id).map(x=>x.id);const old=(p.variants||[]).map(v=>v.id).filter(i=>!keep.includes(i));if(old.length)await sb.from('variants').delete().in('id',old);
+  for(const x of rows){const {id:vid,...rest}=x;const q=vid?await sb.from('variants').update(rest).eq('id',vid):await sb.from('variants').insert(rest);if(q.error)return $('#em').innerHTML='<div class="msg err">'+esc(q.error.message)+'</div>'}
+  draw()}}
+function vrow(v){return `<div class="vr" data-id="${v.id||''}"><input name="l" placeholder="Formato (es. 5 kg)" value="${esc(v.label)}"><input name="s" placeholder="SKU" value="${esc(v.sku)}"><input name="p" type="number" step="0.01" placeholder="Prezzo netto €" value="${esc(v.price_net)}"><input name="c" type="number" step="0.01" placeholder="Barrato €" value="${esc(v.compare_at)}"><input name="k" type="number" placeholder="Giacenza" value="${esc(v.stock??0)}"><button type="button" class="btn o sm" onclick="this.parentNode.remove()">✕</button></div>`}
+async function categorie(){$('#v').innerHTML=`<table class="t"><tr><th>Nome</th><th>Slug</th><th>Ordine</th><th></th></tr>${cats.map(c=>`<tr><td><input value="${esc(c.name)}" data-c="${c.id}" data-f="name"></td><td>${esc(c.slug)}</td><td><input type="number" value="${c.position}" data-c="${c.id}" data-f="position" style="width:80px"></td><td><button class="btn o sm" data-x="${c.id}">Elimina</button></td></tr>`).join('')}</table><p><input id="cn" placeholder="Nuova categoria" style="max-width:260px;display:inline-block"> <button class="btn sm" id="ca">Aggiungi</button></p>`;
+ document.querySelectorAll('[data-c]').forEach(i=>i.onchange=async()=>{await sb.from('categories').update({[i.dataset.f]:i.dataset.f==='position'?+i.value:i.value}).eq('id',i.dataset.c)});
+ document.querySelectorAll('[data-x]').forEach(b=>b.onclick=async()=>{if(confirm('Eliminare? I prodotti restano senza categoria.')){await sb.from('categories').delete().eq('id',b.dataset.x);draw()}});
+ $('#ca').onclick=async()=>{const n=$('#cn').value.trim();if(n){await sb.from('categories').insert({name:n,slug:slugify(n)});draw()}}}
+const ST=['in_attesa_pagamento','in_attesa_bonifico','pagato','spedito','completato','annullato'];
+async function ordini(){const {data:os}=await sb.from('orders').select('*').order('created_at',{ascending:false}).limit(200);
+ $('#v').innerHTML=`<table class="t"><tr><th>N.</th><th>Data</th><th>Cliente</th><th>Articoli</th><th>Totale</th><th>Pag.</th><th>Stato</th></tr>${(os||[]).map(o=>`<tr><td>${o.number}</td><td>${new Date(o.created_at).toLocaleDateString('it-IT')}</td><td>${esc(o.email)}<br><small>${esc(o.ship_address?.name||'')} · ${esc(o.ship_address?.line1||'')}, ${esc(o.ship_address?.zip||'')} ${esc(o.ship_address?.city||'')}${o.ship_address?.vat?' · P.IVA '+esc(o.ship_address.vat):''}</small></td><td><small>${o.items.map(i=>`${i.qty}× ${esc(i.name)} ${esc(i.label)}`).join('<br>')}</small></td><td>${eur(o.total)}</td><td>${o.payment_method}</td><td><select data-o="${o.id}">${ST.map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')}</table><p style="font-size:12px;color:var(--mut)">Per i bonifici: quando l'accredito arriva, imposta "pagato" (le giacenze si scalano da sole).</p>`;
+ document.querySelectorAll('[data-o]').forEach(s=>s.onchange=async()=>{const {error}=await sb.from('orders').update({status:s.value}).eq('id',s.dataset.o);if(error)alert(error.message)})}
+async function clienti(){const {data}=await sb.from('profiles').select('*');$('#v').innerHTML=`<table class="t"><tr><th>Nome</th><th>Telefono</th><th>P. IVA</th><th>Admin</th></tr>${(data||[]).map(c=>`<tr><td>${esc(c.full_name||'(senza nome)')}</td><td>${esc(c.phone)}</td><td>${esc(c.vat_number)}</td><td>${c.is_admin?'sì':''}</td></tr>`).join('')}</table><p style="font-size:12px;color:var(--mut)">Le email dei clienti sono negli ordini e in Supabase › Authentication.</p>`}
+async function sconti(){const {data}=await sb.from('discount_codes').select('*');$('#v').innerHTML=`<table class="t"><tr><th>Codice</th><th>%</th><th>€</th><th>Scadenza</th><th>Attivo</th><th></th></tr>${(data||[]).map(d=>`<tr><td>${esc(d.code)}</td><td>${d.percent??''}</td><td>${d.amount??''}</td><td>${d.expires_at?new Date(d.expires_at).toLocaleDateString('it-IT'):''}</td><td><input type="checkbox" ${d.active?'checked':''} data-a="${esc(d.code)}" style="width:auto"></td><td><button class="btn o sm" data-x="${esc(d.code)}">Elimina</button></td></tr>`).join('')}</table>
+ <form class="box" id="df" style="margin-top:16px"><h3>Nuovo codice</h3><div class="g3"><div><label>Codice</label><input name="code" required></div><div><label>Sconto % (oppure)</label><input name="percent" type="number" step="0.01"></div><div><label>Sconto € fisso</label><input name="amount" type="number" step="0.01"></div></div><label>Scadenza (opz.)</label><input name="exp" type="date" style="max-width:200px"><p><button class="btn">Crea</button></p></form>`;
+ document.querySelectorAll('[data-a]').forEach(i=>i.onchange=()=>sb.from('discount_codes').update({active:i.checked}).eq('code',i.dataset.a));
+ document.querySelectorAll('[data-x]').forEach(b=>b.onclick=async()=>{await sb.from('discount_codes').delete().eq('code',b.dataset.x);draw()});
+ $('#df').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));if(!f.percent&&!f.amount)return alert('Indica % o importo');const {error}=await sb.from('discount_codes').insert({code:f.code.trim().toUpperCase(),percent:f.percent||null,amount:f.amount||null,expires_at:f.exp||null});error?alert(error.message):draw()}}
+async function impostazioni(){const {data}=await sb.from('settings').select('*'),S=Object.fromEntries((data||[]).map(x=>[x.key,x.value])),L={vat_rate:'Aliquota IVA %',shipping_flat:'Spedizione € (IVA esclusa)',free_shipping_over:'Spedizione gratuita oltre € (vuoto = mai)',iban:'IBAN per bonifico',bank_holder:'Intestatario conto',shop_email:'Email negozio (notifiche ordini)'};
+ $('#v').innerHTML=`<form class="box" id="sf" style="max-width:560px">${Object.keys(L).map(k=>`<label>${L[k]}</label><input name="${k}" value="${esc(S[k])}">`).join('')}<p><button class="btn">Salva</button> <span id="ok"></span></p></form>`;
+ $('#sf').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));for(const k in f)await sb.from('settings').upsert({key:k,value:f[k]});$('#ok').textContent='Salvato'}}
+if(sb)boot();
+</script></body></html>

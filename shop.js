@@ -1,0 +1,101 @@
+(function(){
+const C=window.EKOS_SHOP,$=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>Number(n).toLocaleString('it-IT',{style:'currency',currency:'EUR'});
+const img=u=>!u?'':/^https?:/.test(u)?u:(C.SITE||'https://ekoscoatings.it')+'/'+u.replace(/^\//,'');
+const sb=C.SUPABASE_URL?supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY):null;
+let S={vat_rate:'22',shipping_flat:'9.99',free_shipping_over:''},cats=[];
+const cart={get(){try{return JSON.parse(localStorage.getItem('ekos_cart')||'[]')}catch(e){return[]}},
+ set(c){try{localStorage.setItem('ekos_cart',JSON.stringify(c))}catch(e){}this.badge()},
+ badge(){$('#cartn').textContent=this.get().reduce((a,i)=>a+i.qty,0)},
+ add(v,q){const c=this.get(),x=c.find(i=>i.id===v.id);x?x.qty=Math.min(x.qty+q,v.stock):c.push({id:v.id,qty:Math.min(q,v.stock),name:v.pname,label:v.label,price:v.price_net,slug:v.pslug,stock:v.stock,im:v.im});this.set(c)}};
+const card=p=>{const vs=(p.variants||[]).filter(v=>v.price_net!=null),min=vs.length?Math.min(...vs.map(v=>v.price_net)):null,im=(p.images||[])[0];
+ return `<a class="card" href="#/prodotto/${esc(p.slug)}"><div class="im">${im?`<img loading="lazy" src="${esc(img(im))}" alt="${esc(p.name)}">`:''}</div><div class="tx">${p.is_new?'<span class="badge">Novità</span>':''}<b>${esc(p.name)}</b><small>${esc(p.short_desc||'')}</small><div class="price">${min!=null?'da '+eur(min)+' + IVA':'Prezzo su richiesta'}</div></div></a>`};
+const catsBar=cur=>`<div class="cats"><a href="#/" class="${!cur?'on':''}">Tutti</a>${cats.map(c=>`<a href="#/categoria/${esc(c.slug)}" class="${cur===c.slug?'on':''}">${esc(c.name)}</a>`).join('')}</div>`;
+const SEL='*,variants(*),categories(name,slug)';
+function setup(){app.innerHTML=`<div class="msg err" style="margin-top:30px"><b>Shop non ancora configurato.</b> Compila <code>config.js</code> con i dati del progetto Supabase (vedi README).</div>`}
+async function home(){
+ const {data:ps}=await sb.from('products').select(SEL).eq('active',true).order('name');
+ const f=(ps||[]).filter(p=>p.featured),n=(ps||[]).filter(p=>p.is_new),b=(ps||[]).filter(p=>p.bestseller),promo=(ps||[]).filter(p=>(p.variants||[]).some(v=>v.compare_at));
+ const blk=(t,a)=>a.length?`<h2 style="margin-top:36px">${t}</h2><div class="grid">${a.slice(0,8).map(card).join('')}</div>`:'';
+ app.innerHTML=`<div class="hero" style="margin:0 -24px 30px;padding-left:24px;padding-right:24px"><h1>Shop EKOS Coatings</h1><p>Microcementi, resine, pitture e impermeabilizzanti direttamente dal produttore.</p></div>${catsBar()}${blk('In evidenza',f)}${blk('Novità',n)}${blk('Più venduti',b)}${blk('Promozioni',promo)}<h2 style="margin-top:36px">Tutti i prodotti</h2><div class="grid">${(ps||[]).map(card).join('')||'<p>Nessun prodotto disponibile.</p>'}</div>`;
+ document.title='Shop · EKOS Coatings'}
+async function category(slug){
+ const c=cats.find(x=>x.slug===slug);if(!c)return app.innerHTML='<p>Categoria non trovata.</p>';
+ const {data:ps}=await sb.from('products').select(SEL).eq('active',true).eq('category_id',c.id).order('name');
+ app.innerHTML=`<h1 style="margin-top:30px">${esc(c.name)}</h1>${catsBar(slug)}<div class="grid">${(ps||[]).map(card).join('')||'<p>Nessun prodotto in questa categoria.</p>'}</div>`;document.title=c.name+' · Shop EKOS'}
+async function find(q){
+ const t=q.replace(/[%,()]/g,' ').trim();
+ const {data:ps}=await sb.from('products').select(SEL).eq('active',true).or(`name.ilike.%${t}%,short_desc.ilike.%${t}%,code.ilike.%${t}%`).order('name');
+ app.innerHTML=`<h1 style="margin-top:30px">Risultati per “${esc(q)}”</h1><div class="grid">${(ps||[]).map(card).join('')||'<p>Nessun prodotto trovato.</p>'}</div>`}
+async function product(slug){
+ const {data:p}=await sb.from('products').select(SEL).eq('slug',slug).eq('active',true).maybeSingle();
+ if(!p)return app.innerHTML='<p style="margin-top:30px">Prodotto non trovato.</p>';
+ const vs=(p.variants||[]).filter(v=>v.active).sort((a,b)=>a.position-b.position),ims=p.images||[];
+ const li=a=>(a||[]).length?`<ul class="sp">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+ const buyable=vs.filter(v=>v.price_net!=null);
+ app.innerHTML=`<p style="margin-top:24px;font-size:12px"><a href="#/">Shop</a> / ${p.categories?`<a href="#/categoria/${esc(p.categories.slug)}">${esc(p.categories.name)}</a> / `:''}${esc(p.name)}</p>
+ <div class="pd"><div><div class="main">${ims[0]?`<img id="mi" src="${esc(img(ims[0]))}" alt="${esc(p.name)}">`:''}</div><div class="thumbs">${ims.length>1?ims.map(u=>`<img src="${esc(img(u))}" alt="" onclick="document.getElementById('mi').src=this.src">`).join(''):''}</div></div>
+ <div><h1>${esc(p.name)}</h1>${p.code?`<small>Codice: ${esc(p.code)}</small>`:''}<p>${esc(p.short_desc||'')}</p>
+ ${buyable.length?`<label>Confezione</label><div class="row"><select id="vs">${buyable.map(v=>`<option value="${v.id}">${esc(v.label)} — ${eur(v.price_net)} + IVA${v.stock<1?' (esaurito)':''}</option>`).join('')}</select></div>
+ <div id="pp" class="price" style="font-size:22px"></div><div id="av" style="font-size:13px;color:var(--mut)"></div>
+ <div class="row"><input type="number" id="qty" min="1" value="1" aria-label="Quantità"><button class="btn" id="add">Aggiungi al carrello</button></div><div id="am"></div>`
+ :`<div class="msg">Prezzo e disponibilità su richiesta. <a href="mailto:info@ekoscoatings.it?subject=Richiesta ${encodeURIComponent(p.name)}">Scrivici</a></div>`}
+ <div class="dl">${p.tds_url?`<a href="${esc(img(p.tds_url))}" target="_blank" rel="noopener">Scheda tecnica (PDF)</a>`:''}${p.sds_url?`<a href="${esc(img(p.sds_url))}" target="_blank" rel="noopener">Scheda di sicurezza (PDF)</a>`:''}</div></div></div>
+ ${p.long_desc?`<h2>Descrizione</h2><p>${esc(p.long_desc)}</p>`:''}${(p.features||[]).length?`<h2>Caratteristiche principali</h2>${li(p.features)}`:''}${(p.uses||[]).length?`<h2>Destinazioni d'uso</h2>${li(p.uses)}`:''}${(p.application||[]).length?`<h2>Modalità di applicazione</h2>${li(p.application)}`:''}`;
+ document.title=(p.seo_title||p.name+' · Shop EKOS Coatings');
+ let m=document.querySelector('meta[name=description]');if(m)m.content=p.seo_desc||p.short_desc||'';
+ document.querySelectorAll('script[data-ld]').forEach(x=>x.remove());
+ if(buyable.length){const s=document.createElement('script');s.type='application/ld+json';s.dataset.ld=1;
+  s.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Product',name:p.name,description:p.short_desc,sku:p.code||undefined,image:ims.map(u=>new URL(img(u),location.origin).href),brand:{'@type':'Brand',name:'EKOS Coatings'},
+  offers:buyable.map(v=>({'@type':'Offer',sku:v.sku||undefined,priceCurrency:'EUR',price:v.price_net,priceSpecification:{'@type':'PriceSpecification',price:v.price_net,priceCurrency:'EUR',valueAddedTaxIncluded:false},availability:v.stock>0?'https://schema.org/InStock':'https://schema.org/OutOfStock',url:location.href}))});document.head.appendChild(s)}
+ if(!buyable.length)return;
+ const upd=()=>{const v=buyable.find(x=>x.id===$('#vs').value);$('#pp').innerHTML=(v.compare_at?`<s>${eur(v.compare_at)}</s>`:'')+eur(v.price_net)+' <small style="font-size:12px">+ IVA '+S.vat_rate+'%</small>';
+  $('#av').textContent=v.stock>0?(v.stock>10?'Disponibile':'Disponibili: '+v.stock+' pz'):'Non disponibile';$('#add').disabled=v.stock<1;$('#qty').max=v.stock};
+ $('#vs').onchange=upd;upd();
+ $('#add').onclick=()=>{const v=buyable.find(x=>x.id===$('#vs').value),q=Math.max(1,parseInt($('#qty').value)||1);cart.add({...v,pname:p.name,pslug:p.slug,im:ims[0]||''},q);$('#am').innerHTML='<div class="msg">Aggiunto al carrello. <a href="#/carrello">Vai al carrello</a></div>'}}
+function totals(c,disc){
+ const sub=c.reduce((a,i)=>a+i.price*i.qty,0),d=Math.min(disc||0,sub),free=S.free_shipping_over&&(sub-d)>=parseFloat(S.free_shipping_over),
+ ship=c.length?(free?0:parseFloat(S.shipping_flat)):0,base=sub-d+ship,vat=base*parseFloat(S.vat_rate)/100;return{sub,d,ship,vat,total:base+vat}}
+const tot=t=>`<table class="tot" style="width:100%"><tr><td>Subtotale (IVA esclusa)</td><td style="text-align:right">${eur(t.sub)}</td></tr>${t.d?`<tr><td>Sconto</td><td style="text-align:right">−${eur(t.d)}</td></tr>`:''}<tr><td>Spedizione</td><td style="text-align:right">${t.ship?eur(t.ship):'Gratuita'}</td></tr><tr><td>IVA ${S.vat_rate}%</td><td style="text-align:right">${eur(t.vat)}</td></tr><tr><td>Totale</td><td style="text-align:right">${eur(t.total)}</td></tr></table>`;
+function cartPage(){const c=cart.get();
+ if(!c.length)return app.innerHTML='<h1 style="margin-top:30px">Carrello</h1><p>Il carrello è vuoto.</p><a class="btn" href="#/">Vai ai prodotti</a>';
+ app.innerHTML=`<h1 style="margin-top:30px">Carrello</h1><div class="two"><table class="t"><tr><th>Prodotto</th><th>Prezzo</th><th>Q.tà</th><th></th></tr>${c.map((i,k)=>`<tr><td><a href="#/prodotto/${esc(i.slug)}">${esc(i.name)}</a><br><small>${esc(i.label)}</small></td><td>${eur(i.price)}</td><td><input type="number" min="1" max="${i.stock}" value="${i.qty}" data-k="${k}" style="width:70px"></td><td><button class="btn o" data-d="${k}" style="padding:6px 12px">✕</button></td></tr>`).join('')}</table>
+ <div class="box">${tot(totals(c))}<p style="font-size:12px;color:var(--mut)">Codice sconto e spedizione al checkout.</p><a class="btn" href="#/checkout" style="display:block;text-align:center">Procedi al checkout</a></div></div>`;
+ app.querySelectorAll('input[data-k]').forEach(e=>e.onchange=()=>{const c=cart.get(),i=c[e.dataset.k];i.qty=Math.max(1,Math.min(parseInt(e.value)||1,i.stock));cart.set(c);cartPage()});
+ app.querySelectorAll('[data-d]').forEach(e=>e.onclick=()=>{const c=cart.get();c.splice(e.dataset.d,1);cart.set(c);cartPage()})}
+async function checkout(){const c=cart.get();if(!c.length)return location.hash='#/carrello';
+ const {data:{session}}=await sb.auth.getSession();let pr={};if(session){const {data}=await sb.from('profiles').select('*').eq('id',session.user.id).maybeSingle();pr=data||{}}
+ const a=pr.address||{},f=(n,l,v,w)=>`<div class="${w?'w':''}"><label>${l}</label><input name="${n}" value="${esc(v||'')}" ${w===2?'':'required'}></div>`;
+ app.innerHTML=`<h1 style="margin-top:30px">Checkout</h1>${session?'':'<p><a href="#/account">Accedi o registrati</a> per salvare indirizzi e storico ordini, oppure continua come ospite.</p>'}
+ <form id="co" class="two"><div class="box"><h3>Contatti e spedizione</h3><div class="f2">${f('email','Email',session?.user.email,1)}${f('name','Nome e cognome / Ragione sociale',pr.full_name)}${f('phone','Telefono',pr.phone)}${f('line1','Indirizzo',a.line1,1)}${f('city','Città',a.city)}${f('zip','CAP',a.zip)}${f('prov','Provincia',a.prov)}${f('country','Paese',a.country||'Italia')}${f('vat','P. IVA (opzionale)',pr.vat_number,2)}${f('sdi','Codice SDI / PEC (opzionale)',pr.sdi,2)}</div><label>Note per l'ordine</label><textarea name="note" rows="2"></textarea>
+ <h3 style="margin-top:20px">Pagamento</h3><label style="text-transform:none;font-size:14px;color:var(--ink)"><input type="radio" name="pm" value="card" checked style="width:auto"> Carta di credito/debito (e PayPal, se attivo) tramite Stripe</label><label style="text-transform:none;font-size:14px;color:var(--ink)"><input type="radio" name="pm" value="bank" style="width:auto"> Bonifico bancario</label></div>
+ <div class="box"><h3>Riepilogo</h3>${c.map(i=>`<div style="display:flex;justify-content:space-between;font-size:14px"><span>${i.qty} × ${esc(i.name)} ${esc(i.label)}</span><span>${eur(i.qty*i.price)}</span></div>`).join('')}<hr style="border:0;border-top:1px solid var(--line)"><label>Codice sconto</label><input name="code" placeholder="Codice"><div id="tt" style="margin-top:12px">${tot(totals(c))}</div><p style="font-size:12px;color:var(--mut)">Il totale definitivo è calcolato dal server all'invio.</p><div id="em"></div><button class="btn" style="width:100%" id="go">Conferma ordine</button></div></form>`;
+ $('#co').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target)),b=$('#go');b.disabled=true;b.textContent='Invio…';
+  const ad={name:d.name,phone:d.phone,line1:d.line1,city:d.city,zip:d.zip,prov:d.prov,country:d.country,vat:d.vat,sdi:d.sdi};
+  const h={'Content-Type':'application/json',apikey:C.SUPABASE_ANON_KEY};if(session)h.Authorization='Bearer '+session.access_token;
+  try{const r=await fetch(C.SUPABASE_URL+'/functions/v1/create-order',{method:'POST',headers:h,body:JSON.stringify({email:d.email,items:c.map(i=>({variant_id:i.id,qty:i.qty})),ship_address:ad,payment_method:d.pm,discount_code:d.code||null,note:d.note})}),j=await r.json();
+   if(!r.ok)throw new Error(j.error||'Errore');cart.set([]);if(j.url)return location.href=j.url;
+   sessionStorage.setItem('bank',JSON.stringify(j.bank));location.hash='#/grazie/'+j.order}catch(x){$('#em').innerHTML='<div class="msg err">'+esc(x.message)+'</div>';b.disabled=false;b.textContent='Conferma ordine'}}}
+function thanks(n){let b=null;try{b=JSON.parse(sessionStorage.getItem('bank'))}catch(e){}
+ app.innerHTML=`<h1 style="margin-top:30px">Grazie per il tuo ordine n. ${esc(n)}</h1><div class="msg">Ti abbiamo inviato una email di conferma.</div>${b?`<div class="box"><h3>Dati per il bonifico</h3><p>Intestatario: <b>${esc(b.holder)}</b><br>IBAN: <b>${esc(b.iban)}</b><br>Importo: <b>${eur(b.total)}</b><br>Causale: <b>${esc(b.causale)}</b></p><p>L'ordine sarà evaso dopo l'accredito.</p></div>`:'<p>Il pagamento con carta è in conferma: lo stato dell\'ordine si aggiorna in pochi istanti.</p>'}<a class="btn" href="#/">Torna allo shop</a>`}
+async function account(){const {data:{session}}=await sb.auth.getSession();
+ if(!session){app.innerHTML=`<h1 style="margin-top:30px">Account</h1><div class="two"><form class="box" id="li"><h3>Accedi</h3><label>Email</label><input name="e" type="email" required><label>Password</label><input name="p" type="password" required><div id="m1"></div><p><button class="btn">Accedi</button></p><a href="#" id="fg">Password dimenticata?</a></form><form class="box" id="rg"><h3>Registrati</h3><label>Email</label><input name="e" type="email" required><label>Password (min. 8)</label><input name="p" type="password" minlength="8" required><div id="m2"></div><p><button class="btn o">Crea account</button></p></form></div>`;
+  $('#li').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),{error}=await sb.auth.signInWithPassword({email:f.get('e'),password:f.get('p')});error?$('#m1').innerHTML='<div class="msg err">Credenziali non valide</div>':account()};
+  $('#rg').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),{error}=await sb.auth.signUp({email:f.get('e'),password:f.get('p'),options:{emailRedirectTo:location.origin+location.pathname}});$('#m2').innerHTML=error?'<div class="msg err">'+esc(error.message)+'</div>':'<div class="msg">Controlla la tua email per confermare la registrazione.</div>'};
+  $('#fg').onclick=async e=>{e.preventDefault();const m=prompt('Email del tuo account:');if(m){await sb.auth.resetPasswordForEmail(m,{redirectTo:location.origin+location.pathname});alert('Se l\'account esiste, riceverai una email.')}};return}
+ const {data:pr}=await sb.from('profiles').select('*').eq('id',session.user.id).maybeSingle(),{data:os}=await sb.from('orders').select('*').order('created_at',{ascending:false});
+ const a=pr?.address||{};
+ app.innerHTML=`<h1 style="margin-top:30px">Il mio account</h1><p>${esc(session.user.email)} · <a href="#" id="lo">Esci</a>${pr?.is_admin?' · <a href="admin.html">Pannello amministratore</a>':''}</p><div class="two"><div><h2>Storico ordini</h2>${(os||[]).length?`<table class="t"><tr><th>N.</th><th>Data</th><th>Stato</th><th>Totale</th></tr>${os.map(o=>`<tr><td>${o.number}</td><td>${new Date(o.created_at).toLocaleDateString('it-IT')}</td><td>${esc(o.status.replace(/_/g,' '))}</td><td>${eur(o.total)}</td></tr>`).join('')}</table>`:'<p>Nessun ordine.</p>'}</div>
+ <form class="box" id="pf"><h3>Dati e indirizzo</h3><label>Nome / Ragione sociale</label><input name="full_name" value="${esc(pr?.full_name)}"><label>Telefono</label><input name="phone" value="${esc(pr?.phone)}"><label>Indirizzo</label><input name="line1" value="${esc(a.line1)}"><div class="f2"><div><label>Città</label><input name="city" value="${esc(a.city)}"></div><div><label>CAP</label><input name="zip" value="${esc(a.zip)}"></div></div><label>P. IVA</label><input name="vat_number" value="${esc(pr?.vat_number)}"><label>SDI / PEC</label><input name="sdi" value="${esc(pr?.sdi)}"><p><button class="btn">Salva</button> <span id="ps"></span></p></form></div>`;
+ $('#lo').onclick=async e=>{e.preventDefault();await sb.auth.signOut();account()};
+ $('#pf').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));await sb.from('profiles').update({full_name:f.full_name,phone:f.phone,vat_number:f.vat_number,sdi:f.sdi,address:{line1:f.line1,city:f.city,zip:f.zip}}).eq('id',session.user.id);$('#ps').textContent='Salvato'}}
+async function route(){
+ if(!sb)return setup();const h=location.hash.replace(/^#\/?/,'').split('/'),[a,b]=h;window.scrollTo(0,0);
+ try{if(!a)await home();else if(a==='categoria')await category(b);else if(a==='prodotto')await product(b);else if(a==='cerca')await find(decodeURIComponent(b||''));else if(a==='carrello')cartPage();else if(a==='checkout')await checkout();else if(a==='grazie')thanks(b);else if(a==='account')await account();else await home()}
+ catch(e){app.innerHTML='<div class="msg err" style="margin-top:30px">Errore di caricamento. Riprova più tardi.</div>';console.error(e)}}
+window.Shop={search(f){const q=f.q.value.trim();if(q)location.hash='#/cerca/'+encodeURIComponent(q);return false}};
+(async()=>{cart.badge();if(!sb)return setup();
+ const [{data:st},{data:ct}]=await Promise.all([sb.from('settings').select('*'),sb.from('categories').select('*').order('position').order('name')]);
+ (st||[]).forEach(x=>S[x.key]=x.value);cats=ct||[];window.addEventListener('hashchange',route);route()})();
+})();

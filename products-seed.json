@@ -1,0 +1,890 @@
+[
+ {
+  "slug": "microk",
+  "name": "Sistema MicroK",
+  "category": "Microcemento",
+  "short_desc": "Microcemento e resina per superfici continue: pavimenti, pareti, doccia, retrocucina e mobili.",
+  "long_desc": "Il Sistema MicroK è un ciclo completo per realizzare superfici continue in microcemento: primer, base coating, intermedio e finitura protettiva. Il colore si ottiene aggiungendo i pigmenti alla resina (componente B) prima di miscelarla al microcemento. Conviene ordinare la tinta in un unico lotto per evitare differenze di tono.",
+  "features": [],
+  "uses": [
+   "Pavimenti e pareti",
+   "Doccia e bagni",
+   "Retrocucina e piani",
+   "Mobili"
+  ],
+  "application": [
+   "Primer: una mano, scelta in base al fondo. Per superfici assorbenti PVR10; per superfici lisce come ceramica o gres Primer 15Q.",
+   "Microcemento: due mani di MicroK5 con PVR11 o PVR12, miscelati 3 parti a 1 in peso. Carteggiatura dopo almeno 8 ore.",
+   "MK Intermedio: una mano prima della finitura, per proteggere meglio il microcemento.",
+   "Finitura: due mani di protettivo (per esempio HD Protector). All'esterno se ne consigliano tre.",
+   "Lo schema è quello standard del manuale applicativo: in base al supporto possono servire mani e prodotti in più."
+  ],
+  "image": "img/kitchen.jpg",
+  "tds_url": ""
+ },
+ {
+  "slug": "microk3",
+  "name": "MicroK3",
+  "category": "Microcemento",
+  "short_desc": "Base coating A del Sistema MicroK, formula tixotropica. Granulometria 0,08 µm.",
+  "long_desc": "MicroK3 è la polvere (componente A) per le miscele di microcemento del Sistema MicroK, in formula tixotropica. Si miscela con il polimero PVR (componente B) in rapporto 3 parti di MicroK a 1 parte di PVR, in peso.",
+  "features": [],
+  "uses": [
+   "Superfici continue in microcemento: pavimenti, pareti, doccia, retrocucina e mobili"
+  ],
+  "application": [],
+  "image": "",
+  "tds_url": ""
+ },
+ {
+  "slug": "microk4",
+  "name": "MicroK4",
+  "category": "Microcemento",
+  "short_desc": "Base coating A del Sistema MicroK, formula tixotropica. Granulometria 0,04 µm.",
+  "long_desc": "MicroK4 è la polvere (componente A) per le miscele di microcemento del Sistema MicroK, in formula tixotropica. Si miscela con il polimero PVR (componente B) in rapporto 3 parti di MicroK a 1 parte di PVR, in peso.",
+  "features": [],
+  "uses": [
+   "Superfici continue in microcemento: pavimenti, pareti, doccia, retrocucina e mobili"
+  ],
+  "application": [],
+  "image": "",
+  "tds_url": ""
+ },
+ {
+  "slug": "microk5",
+  "name": "MicroK5",
+  "category": "Microcemento",
+  "short_desc": "Base coating A del Sistema MicroK, formula tixotropica. Granulometria 0,02 µm.",
+  "long_desc": "MicroK5 è la polvere (componente A) per le miscele di microcemento del Sistema MicroK, in formula tixotropica. Si miscela con il polimero PVR (componente B) in rapporto 3 parti di MicroK a 1 parte di PVR, in peso.",
+  "features": [],
+  "uses": [
+   "Superfici continue in microcemento: pavimenti, pareti, doccia, retrocucina e mobili"
+  ],
+  "application": [],
+  "image": "",
+  "tds_url": ""
+ },
+ {
+  "slug": "microk6",
+  "name": "MicroK6",
+  "category": "Microcemento",
+  "short_desc": "Base coating A del Sistema MicroK, formula tixotropica. Granulometria 0,01 µm.",
+  "long_desc": "MicroK6 è la polvere (componente A) per le miscele di microcemento del Sistema MicroK, in formula tixotropica. Si miscela con il polimero PVR (componente B) in rapporto 3 parti di MicroK a 1 parte di PVR, in peso.",
+  "features": [],
+  "uses": [
+   "Superfici continue in microcemento: pavimenti, pareti, doccia, retrocucina e mobili"
+  ],
+  "application": [],
+  "image": "",
+  "tds_url": ""
+ },
+ {
+  "slug": "pvr11",
+  "name": "PVR11",
+  "category": "Microcemento",
+  "short_desc": "Componente B: polimero per la miscelazione dei MicroK.",
+  "long_desc": "Polimero (componente B) da miscelare ai base coating MicroK.",
+  "features": [],
+  "uses": [],
+  "application": [],
+  "image": "",
+  "tds_url": "schede/pvr11.pdf"
+ },
+ {
+  "slug": "pvr12",
+  "name": "PVR12",
+  "category": "Microcemento",
+  "short_desc": "Componente B autolivellante per la miscelazione dei MicroK (PVR12f per superfici orizzontali).",
+  "long_desc": "Polimero (componente B) per la miscelazione dei MicroK, in formula autolivellante. La versione PVR12f è per superfici orizzontali.",
+  "features": [],
+  "uses": [],
+  "application": [],
+  "image": "",
+  "tds_url": "schede/pvr12f.pdf"
+ },
+ {
+  "slug": "microcoat",
+  "name": "Microcoat",
+  "category": "Malte decorative",
+  "short_desc": "Pasta materica effetto microcemento, pronta all'uso, a base di resina acrilica.",
+  "long_desc": "Microcoat è un rivestimento decorativo in pasta pronto all'uso, a base di resina acrilica e cariche minerali selezionate. Permette di realizzare superfici continue ad effetto microcemento, moderne e resistenti.",
+  "features": [
+   "Pronto all'uso",
+   "Effetto microcemento satinato",
+   "Elevata durezza superficiale",
+   "Ottima spatolabilità",
+   "Essiccazione controllata",
+   "Elevata stabilità"
+  ],
+  "uses": [
+   "Pareti interne con effetto microcemento"
+  ],
+  "application": [
+   "Applicare a spatola in 1-2 mani.",
+   "Lasciare asciugare completamente tra uno strato e l'altro.",
+   "Carteggiare per ottenere l'effetto desiderato.",
+   "Proteggere con finitura acrilica o cera, se necessario."
+  ],
+  "image": "img/microcoat_bagno.jpg",
+  "tds_url": "schede/microcoat.pdf"
+ },
+ {
+  "slug": "geocrete",
+  "name": "GeoCrete",
+  "category": "Malte decorative",
+  "short_desc": "Malta tixotropica alleggerita ad alta viscosità per pareti decorative effetto roccia.",
+  "long_desc": "Malta tixotropica alleggerita ad alta viscosità, formulata per realizzare pareti decorative effetto roccia.",
+  "features": [
+   "Elevata lavorabilità e modellabilità: superfici tridimensionali, incisioni e texture naturali senza colature, anche in verticale",
+   "Composizione alleggerita: spessori elevati in un'unica passata",
+   "Buona adesione al supporto e presa controllata"
+  ],
+  "uses": [
+   "Interni ed esterni",
+   "Scenografie e pareti artistiche"
+  ],
+  "application": [],
+  "image": "img/geocrete_parete.jpg",
+  "tds_url": ""
+ },
+ {
+  "slug": "materia",
+  "name": "Materia",
+  "category": "Malte decorative",
+  "short_desc": "Malta in pasta. La materia che prende forma.",
+  "long_desc": "Malta in pasta per superfici materiche.",
+  "features": [],
+  "uses": [],
+  "application": [],
+  "image": "img/materia_parete.jpg",
+  "tds_url": ""
+ },
+ {
+  "slug": "ceramix",
+  "name": "Ceramix",
+  "category": "Prodotti complementari",
+  "short_desc": "Composito in polvere per ceramica a freddo.",
+  "long_desc": "Composito in polvere per la realizzazione di ceramica a freddo.",
+  "features": [],
+  "uses": [],
+  "application": [],
+  "image": "",
+  "tds_url": ""
+ },
+ {
+  "slug": "milo",
+  "name": "Milo",
+  "category": "Pitture e finiture",
+  "short_desc": "Idropittura lavabile acrilica per interni, ad alta copertura, opaca e inodore, particolarmente adatta per il cartongesso.",
+  "long_desc": "Milo è un'idropittura lavabile acrilica murale per interni ad alta copertura, opaca e inodore, particolarmente adatta per il cartongesso. Può essere applicata anche su superfici murali nuove o già dipinte, pannelli prefabbricati, superfici in gesso e intonaci sia vecchi che nuovi. La particolare formulazione le conferisce una elevata copertura già con l'applicazione del primo strato, mascherando le imperfezioni del supporto e realizzando una superficie omogenea, opaca con elevato punto di bianco.",
+  "features": [],
+  "uses": [],
+  "application": [],
+  "image": "img/milo_secchio.webp",
+  "tds_url": ""
+ },
+ {
+  "slug": "externa",
+  "name": "Externa",
+  "category": "Pitture e finiture",
+  "short_desc": "Pittura minerale al quarzo: idropittura murale superlavabile bianca, opaca e ad alta copertura, per interni ed esterni.",
+  "long_desc": "Idropittura murale superlavabile bianca, opaca e ad alta copertura, per interni ed esterni.",
+  "features": [
+   "Resistente agli agenti atmosferici in esterno, al lavaggio e allo sfregamento in interno",
+   "In interno crea effetti rustici"
+  ],
+  "uses": [
+   "Grandi superfici: facciate di edifici industriali, commerciali e residenziali"
+  ],
+  "application": [
+   "A rullo, pennello o spruzzo airless.",
+   "Diluizione 30% la prima mano, 20% la seconda.",
+   "Non applicare sotto +5 °C o sopra +30 °C."
+  ],
+  "image": "img/externa_banner.jpg",
+  "tds_url": "schede/externa.pdf"
+ },
+ {
+  "slug": "nuvex",
+  "name": "Nuvex",
+  "category": "Pitture e finiture",
+  "short_desc": "Pittura murale per interni della linea Pitture e finiture EKOS.",
+  "long_desc": "Pittura murale per interni della linea Pitture e finiture EKOS Coatings.",
+  "features": [],
+  "uses": [],
+  "application": [],
+  "image": "img/nuvex.webp",
+  "tds_url": ""
+ },
+ {
+  "slug": "stucco-dolce",
+  "name": "Stucco dolce in pasta",
+  "category": "Pitture e finiture",
+  "short_desc": "Stucco in pasta per la preparazione e la finitura delle pareti.",
+  "long_desc": "Stucco in pasta per la preparazione e la finitura delle pareti.",
+  "features": [],
+  "uses": [],
+  "application": [],
+  "image": "img/stucco_dolce.webp",
+  "tds_url": ""
+ },
+ {
+  "slug": "prowash",
+  "name": "Prowash",
+  "category": "Pitture e finiture",
+  "short_desc": "Idropittura superlavabile antimuffa per interni, per ambienti da vivere e da pulire spesso.",
+  "long_desc": "Idropittura superlavabile antimuffa per interni, per ambienti da vivere e da pulire spesso.",
+  "features": [],
+  "uses": [],
+  "application": [],
+  "image": "img/prowash.webp",
+  "tds_url": ""
+ },
+ {
+  "slug": "vetrotech",
+  "name": "VetroTech",
+  "category": "Pitture e finiture",
+  "short_desc": "Idropittura anticondensa con microsfere di vetro.",
+  "long_desc": "Idropittura anticondensa con microsfere di vetro.",
+  "features": [],
+  "uses": [],
+  "application": [],
+  "image": "img/vetrotech.webp",
+  "tds_url": ""
+ },
+ {
+  "slug": "promat",
+  "name": "Promat",
+  "category": "Pitture e finiture",
+  "short_desc": "Idropittura lavabile super opaca.",
+  "long_desc": "Idropittura lavabile super opaca.",
+  "features": [],
+  "uses": [],
+  "application": [],
+  "image": "img/promat.webp",
+  "tds_url": ""
+ },
+ {
+  "slug": "mk-intermedio",
+  "name": "MK Intermedio",
+  "category": "Microcemento",
+  "short_desc": "Primer regolatore di assorbenza per l'applicazione di finiture poliuretaniche all'acqua su pavimenti cementizi e altre superfici.",
+  "long_desc": "Primer intermedio della linea mK Protective: regolatore di assorbenza per l'applicazione di finiture poliuretaniche all'acqua su pavimenti cementizi e altre superfici. Nel ciclo del Sistema MicroK si applica in una mano prima della finitura protettiva.",
+  "features": [],
+  "uses": [],
+  "application": [
+   "Pronto all'uso. Si può diluire con acqua fino al 3% in volume al massimo.",
+   "Su superfici assorbenti diluire con acqua al 15-20% in volume al massimo.",
+   "Ricopertura dopo 6-8 ore."
+  ],
+  "image": "img/intermedio.jpg",
+  "tds_url": ""
+ },
+ {
+  "slug": "mk-protective-2k-hd",
+  "name": "mK Protective 2K-HD",
+  "category": "Microcemento",
+  "short_desc": "Finitura all'acqua bicomponente per interni, per MicroK e Microcoat.",
+  "long_desc": "Finitura protettiva all'acqua, bicomponente, per pavimenti e rivestimenti interni.",
+  "features": [],
+  "uses": [
+   "Finitura per MicroK e Microcoat in interno"
+  ],
+  "application": [
+   "Bicomponente, rapporto di catalisi 10/2 con 10% di acqua."
+  ],
+  "image": "",
+  "tds_url": "schede/mk-protective-2k-hd.pdf"
+ },
+ {
+  "slug": "mk-protective-mc-50",
+  "name": "mK Protective MC-50",
+  "category": "Microcemento",
+  "short_desc": "Finitura poliuretanica alifatica bicomponente per interno ed esterno, trasparente, con filtri UV.",
+  "long_desc": "Finitura bicomponente poliuretanica alifatica con durezza superficiale molto elevata ed elasticità superiore, formulata con resine non ingiallenti e additivata con assorbitori di raggi UV ed anti-cracking, per migliorare la resistenza all'ingiallimento e alle intemperie.",
+  "features": [],
+  "uses": [
+   "Finitura per interno ed esterno su manufatti cementizi e lapidei",
+   "Pavimentazioni industriali sottoposte a forti sollecitazioni meccaniche",
+   "Rivestimenti in resina epossidica, epossicemento e resine poliuretaniche su pavimenti e pareti"
+  ],
+  "application": [
+   "Prima dell'applicazione, per pavimenti vecchi o già trattati, lavare la superficie con Degrex PRO sgrassatore a fondo.",
+   "Catalisi 2 a 1."
+  ],
+  "image": "",
+  "tds_url": "schede/mk-protective-mc-50.pdf"
+ },
+ {
+  "slug": "epo-coat",
+  "name": "Epo Coat BS 300 2K",
+  "category": "Resine e rivestimenti",
+  "short_desc": "Resina epossidica autolivellante bicomponente per pavimenti industriali e civili, per interni ed esterni.",
+  "long_desc": "Resina epossidica autolivellante bicomponente per pavimenti industriali e civili, trasparente e colorata, per interni ed esterni. Disponibile anche in kit A 500 g + B 300 g: ultra trasparente, finitura lucida, senza solventi e a basso odore, ideale per colate fino a 2 cm.",
+  "features": [
+   "Certificato DIN 51130",
+   "Pet friendly",
+   "HACCP UNI 11021",
+   "Permeabilità al vapore UNI EN ISO 7783"
+  ],
+  "uses": [
+   "Pavimenti industriali e civili",
+   "Interni ed esterni",
+   "Colate trasparenti fino a 2 cm (kit)"
+  ],
+  "application": [],
+  "image": "img/epocoat_info.jpg",
+  "tds_url": ""
+ },
+ {
+  "slug": "epo-repair",
+  "name": "Epo Repair 2K",
+  "category": "Resine e rivestimenti",
+  "short_desc": "Malta bicomponente a base di resina epossidica per sigillare giunti, crepe e irregolarità.",
+  "long_desc": "Malta bicomponente a base di resina epossidica per sigillare giunti, crepe e irregolarità, con riparazione a lungo termine.",
+  "features": [
+   "Resistente al gelo, impermeabile, elevata resistenza chimica",
+   "Facile da applicare, flessibile, non contiene solventi"
+  ],
+  "uses": [
+   "Pavimenti in calcestruzzo, massetto e asfalto",
+   "Terrazze, garage, scantinati, officine",
+   "Esterno e interno"
+  ],
+  "application": [],
+  "image": "img/eporepair_info.jpg",
+  "tds_url": ""
+ },
+ {
+  "slug": "metafloor",
+  "name": "Metafloor",
+  "category": "Resine e rivestimenti",
+  "short_desc": "Resina metacrilica monocomponente trasparente: consolidante, impermeabile, protettiva e anticarbonatante per i supporti cementizi.",
+  "long_desc": "Resina metacrilica monocomponente trasparente per supporti cementizi: consolida, impermeabilizza, protegge ed è anticarbonatante.",
+  "features": [],
+  "uses": [
+   "Pavimentazioni interne: garage, magazzini, cantine",
+   "Superfici all'aperto: piazzali, parcheggi, viali, cortili",
+   "Finitura per pavimenti stampati"
+  ],
+  "application": [
+   "Non si diluisce, consigliate due mani."
+  ],
+  "image": "",
+  "tds_url": "schede/metafloor.pdf"
+ },
+ {
+  "slug": "trafix",
+  "name": "Trafix",
+  "category": "Resine e rivestimenti",
+  "short_desc": "Vernice metacrilica per segnaletica orizzontale.",
+  "long_desc": "Vernice metacrilica per segnaletica orizzontale, da applicare su asfalto.",
+  "features": [],
+  "uses": [],
+  "application": [],
+  "image": "img/trafix_label.jpg",
+  "tds_url": ""
+ },
+ {
+  "slug": "draining-stone",
+  "name": "Draining Stone",
+  "category": "Resine e rivestimenti",
+  "short_desc": "Pavimento drenante in ciottoli e resina.",
+  "long_desc": "Un sistema EKOS Coatings per realizzare pavimentazioni esterne continue in ciottoli legati con resina, disponibile in diverse tinte.",
+  "features": [],
+  "uses": [
+   "Pavimentazioni decorative e continue, drenanti",
+   "Piscine, piste ciclabili, viali, piazze",
+   "Balconi, terrazze, cortili e parcheggi"
+  ],
+  "application": [],
+  "image": "img/pr_piscina.jpg",
+  "tds_url": "schede/draining-stone.pdf"
+ },
+ {
+  "slug": "epox-stone",
+  "name": "Epox Stone",
+  "category": "Resine e rivestimenti",
+  "short_desc": "Resina epossidica trasparente bicomponente per la miscela dei massetti con ciottoli e graniglie non drenanti.",
+  "long_desc": "Resina epossidica trasparente bicomponente per la miscela dei massetti con ciottoli e graniglie non drenanti.",
+  "features": [],
+  "uses": [],
+  "application": [],
+  "image": "",
+  "tds_url": ""
+ },
+ {
+  "slug": "resina-poliestere",
+  "name": "Resina poliestere per impregnazione",
+  "category": "Resine e rivestimenti",
+  "short_desc": "Resina poliestere per la realizzazione e la riparazione di manufatti in vetroresina, laminati e materiali compositi.",
+  "long_desc": "Resina poliestere per la realizzazione e la riparazione di manufatti in vetroresina, laminati e materiali compositi.",
+  "features": [
+   "Elevata capacità di impregnazione e ottima adesione su fibre di vetro, carbonio e altri rinforzi",
+   "Buone proprietà meccaniche, facile applicazione"
+  ],
+  "uses": [
+   "Nautica, automotive, edilizia e industria"
+  ],
+  "application": [],
+  "image": "img/poliestere.jpg",
+  "tds_url": ""
+ },
+ {
+  "slug": "hydroflex",
+  "name": "Hydroflex",
+  "category": "Impermeabilizzanti",
+  "short_desc": "Malta cementizia elastomerica bicomponente con funzione impermeabilizzante.",
+  "long_desc": "Malta cementizia elastomerica bicomponente con funzione impermeabilizzante, per proteggere le superfici dalle infiltrazioni d'acqua.",
+  "features": [],
+  "uses": [],
+  "application": [],
+  "image": "img/hydroflex.webp",
+  "tds_url": ""
+ },
+ {
+  "slug": "acryflex",
+  "name": "Acryflex",
+  "category": "Impermeabilizzanti",
+  "short_desc": "Guaina acrilica liquida elastomerica monocomponente: membrana impermeabile, flessibile, calpestabile e resistente agli agenti atmosferici.",
+  "long_desc": "Guaina acrilica liquida elastomerica monocomponente: forma una membrana impermeabile, flessibile, calpestabile e resistente agli agenti atmosferici.",
+  "features": [],
+  "uses": [],
+  "application": [
+   "Su supporti asciutti e puliti, a pennello o a rullo.",
+   "Due mani, la prima diluita al 5% con acqua."
+  ],
+  "image": "img/acryflex.webp",
+  "tds_url": ""
+ },
+ {
+  "slug": "thermoguard",
+  "name": "Thermoguard",
+  "category": "Impermeabilizzanti",
+  "short_desc": "Guaina liquida termica ad alta riflettanza: membrana impermeabile, termoisolante, flessibile e calpestabile.",
+  "long_desc": "Guaina liquida termica ad alta riflettanza: membrana impermeabile, termoisolante, flessibile e calpestabile. Riduce i flussi termici, caldi e freddi, e aiuta a mantenere la temperatura dell'edificio (variazioni fino a 10-15 °C a seconda delle stagioni, secondo l'etichetta).",
+  "features": [],
+  "uses": [],
+  "application": [
+   "A pennello o rullo, due mani, la prima diluita al 5% con acqua."
+  ],
+  "image": "img/thermoguard.webp",
+  "tds_url": ""
+ },
+ {
+  "slug": "pvr10",
+  "name": "PVR10",
+  "category": "Microcemento",
+  "short_desc": "Promotore di adesione e regolatore di assorbenza per sottofondi assorbenti.",
+  "long_desc": "Promotore di adesione e regolatore di assorbenza per sottofondi assorbenti. Consigliato anche per consolidare i vecchi massetti.",
+  "features": [],
+  "uses": [
+   "Sottofondi assorbenti",
+   "Consolidamento di vecchi massetti",
+   "Pretrattamento di supporti a base gesso (intonaci, pannelli di gesso o cartongesso, massetti in anidrite) prima di collanti o prodotti cementizi",
+   "Trattamento superficiale di intonaci e massetti cementizi molto assorbenti, prima della posa dei sistemi microK"
+  ],
+  "application": [
+   "In una sola mano, a pennello o a rullo, fino a copertura totale: la colorazione azzurrina del prodotto aiuta a individuare le zone non trattate.",
+   "Il primer non deve formare una pellicola sulla superficie.",
+   "Prima dell'applicazione, l'umidità residua dei supporti a base gesso deve essere inferiore allo 0,5%."
+  ],
+  "image": "img/pvr10.jpg",
+  "tds_url": ""
+ },
+ {
+  "slug": "primer-15q",
+  "name": "Primer 15Q Grip",
+  "category": "Microcemento",
+  "short_desc": "Promotore di adesione per sottofondi non assorbenti: marmo, ceramica, cotto, gres, porcellanato, vetro.",
+  "long_desc": "Promotore di adesione per sottofondi non assorbenti.",
+  "features": [],
+  "uses": [
+   "Marmo, ceramica, cotto, gres, porcellanato, vetro"
+  ],
+  "application": [
+   "A rullo o pennello."
+  ],
+  "image": "img/p15q.jpg",
+  "tds_url": "schede/primer-15q.pdf"
+ },
+ {
+  "slug": "primer-14q",
+  "name": "Primer 14Q Grip",
+  "category": "Microcemento",
+  "short_desc": "Promotore di adesione per supporti difficili, non o poco assorbenti, a viscosità ridotta.",
+  "long_desc": "Promotore di adesione per supporti difficili, non o poco assorbenti, a viscosità ridotta.",
+  "features": [],
+  "uses": [],
+  "application": [],
+  "image": "img/p14q.jpg",
+  "tds_url": ""
+ },
+ {
+  "slug": "primo-qr",
+  "name": "Primo QR",
+  "category": "Microcemento",
+  "short_desc": "Promotore di adesione riempitivo in pasta, anche per rasare fughe profonde o larghe.",
+  "long_desc": "Promotore di adesione riempitivo in pasta, utilizzabile anche per rasare fughe profonde o larghe.",
+  "features": [],
+  "uses": [],
+  "application": [],
+  "image": "",
+  "tds_url": ""
+ },
+ {
+  "slug": "ekofix",
+  "name": "EKOfiX 102",
+  "category": "Preparazione dei supporti",
+  "short_desc": "Primer murale acrilico ad alta concentrazione: fissativo per intonaci interni ed esterni, cementizi o a base gesso.",
+  "long_desc": "Primer murale acrilico ad alta concentrazione: fissativo per intonaci interni ed esterni, cementizi o a base gesso.",
+  "features": [
+   "Impregna e consolida la superficie, riduce l'assorbimento e migliora l'ancoraggio"
+  ],
+  "uses": [
+   "Cicli con intonaci plastici, idropitture al quarzo, elastomeriche e lavabili"
+  ],
+  "application": [
+   "A rullo, a pennello o in airless, a mano unica su pareti nuove stagionate di 28 giorni.",
+   "Su pareti vecchie e polverose, a due mani, raddoppiando la dose di acqua per favorire la penetrazione nel supporto.",
+   "Diluizione in acqua, esterni: 5/1 su superfici nuove, 7/1 su superfici vecchie e polverose. Interni: 10/1 su superfici nuove, 15/1 su superfici vecchie e polverose."
+  ],
+  "image": "img/ekofix_conf.webp",
+  "tds_url": "schede/ekofix-102.pdf"
+ },
+ {
+  "slug": "acril100",
+  "name": "Acril100",
+  "category": "Trattamento dei supporti",
+  "short_desc": "Resina acrilica protettiva della linea Eterna: dispersione acquosa anionica di un copolimero acrilico al 46% di solidi.",
+  "long_desc": "Protettivo acrilico della linea Eterna: dispersione acquosa anionica di un copolimero acrilico al 46% di solidi, esente da alchilfenoli etossilati (APEO free).",
+  "features": [],
+  "uses": [],
+  "application": [
+   "Diluizione 1:2 su superfici molto assorbenti.",
+   "Diluizione 1:4 su superfici mediamente assorbenti."
+  ],
+  "image": "img/acril100.jpg",
+  "tds_url": ""
+ },
+ {
+  "slug": "degrex",
+  "name": "Degrex PRO",
+  "category": "Trattamento dei supporti",
+  "short_desc": "Sgrassatore forte della linea mK, per preparare le superfici prima dell'applicazione.",
+  "long_desc": "Sgrassatore forte della linea mK, pronto all'uso, per preparare le superfici prima dell'applicazione. Indicato per lavare a fondo i pavimenti vecchi o già trattati prima di mK Protective.",
+  "features": [],
+  "uses": [],
+  "application": [],
+  "image": "img/degrex.jpg",
+  "tds_url": ""
+ },
+ {
+  "slug": "cemento-425",
+  "name": "Cemento bianco 42.5 R",
+  "category": "Prodotti complementari",
+  "short_desc": "CEM II/B-L 42.5 R, cemento bianco ad alta resistenza, ideale per microcementi e malte.",
+  "long_desc": "CEM II/B-L 42.5 R, cemento bianco ad alta resistenza, ideale per microcementi e malte.",
+  "features": [],
+  "uses": [],
+  "application": [],
+  "image": "img/cem425.jpg",
+  "tds_url": ""
+ },
+ {
+  "slug": "cemento-525",
+  "name": "Cemento bianco 52.5 R",
+  "category": "Prodotti complementari",
+  "short_desc": "CEM II/B-L 52.5 R, cemento bianco ad alta resistenza, di qualità professionale.",
+  "long_desc": "CEM II/B-L 52.5 R, cemento bianco ad alta resistenza, di qualità professionale.",
+  "features": [],
+  "uses": [],
+  "application": [],
+  "image": "img/cem525.jpg",
+  "tds_url": ""
+ },
+ {
+  "slug": "quarzo-006-02",
+  "name": "Quarzo sferico 0,06–0,2 mm",
+  "category": "Prodotti complementari",
+  "short_desc": "Sabbia di quarzo sferico a granulometria fine.",
+  "long_desc": "Sabbia di quarzo sferico a granulometria fine.",
+  "features": [],
+  "uses": [],
+  "application": [],
+  "image": "img/quarzo_006_02.jpg",
+  "tds_url": ""
+ },
+ {
+  "slug": "quarzo-01-03",
+  "name": "Quarzo sferico 0,1–0,3 mm",
+  "category": "Prodotti complementari",
+  "short_desc": "Sabbia di quarzo sferico a granulometria media.",
+  "long_desc": "Sabbia di quarzo sferico a granulometria media.",
+  "features": [],
+  "uses": [],
+  "application": [],
+  "image": "img/quarzo_01_03.jpg",
+  "tds_url": ""
+ },
+ {
+  "slug": "quarzo-04-08",
+  "name": "Quarzo macinato 0,4–0,8 mm",
+  "category": "Prodotti complementari",
+  "short_desc": "Sabbia di quarzo macinato a granulometria grossa.",
+  "long_desc": "Sabbia di quarzo macinato a granulometria grossa.",
+  "features": [],
+  "uses": [],
+  "application": [],
+  "image": "img/quarzo_04_08.jpg",
+  "tds_url": ""
+ },
+ {
+  "slug": "quarzo-ventilato",
+  "name": "Quarzo ventilato",
+  "category": "Prodotti complementari",
+  "short_desc": "Sabbia di quarzo ventilato per resine e pavimenti, in sacchi da 20 kg.",
+  "long_desc": "Quarzo ventilato per resine e pavimenti, in sacchi da 20 kg.",
+  "features": [],
+  "uses": [],
+  "application": [],
+  "image": "img/quarzo_ventilato.jpg",
+  "tds_url": ""
+ },
+ {
+  "slug": "ossidi",
+  "name": "Ossidi colorati",
+  "category": "Prodotti complementari",
+  "short_desc": "Pigmenti a base di ossidi per colorare i prodotti, con elevata coprenza e ottima durata, facili da miscelare.",
+  "long_desc": "Pigmenti a base di ossidi per colorare i prodotti, con elevata coprenza e ottima durata, facili da miscelare.",
+  "features": [],
+  "uses": [],
+  "application": [],
+  "image": "img/ossidi_info.jpg",
+  "tds_url": ""
+ },
+ {
+  "slug": "cromafug",
+  "name": "Cromafug",
+  "category": "Prodotti complementari",
+  "short_desc": "Malta riempitiva colorata per fughe di piastrelle, bicomponente, disponibile in tutti i colori RAL e NCS.",
+  "long_desc": "Cromafug è una malta riempitiva colorata per le fughe di piastrelle. Si fornisce in kit con polvere e polimero liquido, da miscelare fino a ottenere una malta pronta all'uso. Il colore si sceglie tra tutti i RAL e gli NCS, per abbinare o contrastare la fuga con la piastrella.",
+  "features": [],
+  "uses": [
+   "Fughe di piastrelle",
+   "Pavimenti e rivestimenti"
+  ],
+  "application": [
+   "Miscelare i 3 kg di polvere con 1 kg di polimero liquido fino a ottenere la malta riempitiva pronta all'uso."
+  ],
+  "image": "img/cromafug.jpg",
+  "tds_url": ""
+ },
+ {
+  "slug": "primer-pox-2chr",
+  "name": "Primer POX 2Chr",
+  "category": "Preparazione dei supporti",
+  "short_desc": "Primer bicomponente epossidico per fondi umidi, a rapido indurimento.",
+  "long_desc": "Primer bicomponente epossidico per fondi umidi, a rapido indurimento. Promotore di adesione della linea Primer POX.",
+  "features": [],
+  "uses": [
+   "Fondi umidi"
+  ],
+  "application": [],
+  "image": "",
+  "tds_url": ""
+ },
+ {
+  "slug": "primer-pox-3c",
+  "name": "Primer POX 3C",
+  "category": "Preparazione dei supporti",
+  "short_desc": "Primer tricomponente epossicementizio per fondi umidi, per la formazione di barriere al vapore.",
+  "long_desc": "Primer tricomponente epossicementizio per fondi umidi, per la formazione di barriere al vapore. Promotore di adesione della linea Primer POX. Il manuale applicativo del Sistema MicroK lo indica quando l'umidità del supporto supera il 4%, e su pavimenti interrati, al piano terra, in esterno e ovunque ci sia il rischio di infiltrazioni d'acqua o di umidità di risalita.",
+  "features": [],
+  "uses": [
+   "Fondi umidi",
+   "Pavimenti interrati e al piano terra",
+   "Esterni",
+   "Barriera al vapore sotto il Sistema MicroK"
+  ],
+  "application": [],
+  "image": "",
+  "tds_url": ""
+ },
+ {
+  "slug": "microk-black",
+  "name": "MicroK Black",
+  "category": "Microcemento",
+  "short_desc": "La versione nera del Sistema MicroK: microK5 Black con PVR11 o PVR12 Black.",
+  "long_desc": "MicroK Black è la versione nera del Sistema MicroK. Ha il proprio componente A, microK5 Black, e i propri componenti B, PVR11 Black e PVR12 Black.",
+  "features": [],
+  "uses": [],
+  "application": [
+   "Si applica come il Sistema MicroK standard: 3 parti in peso di componente A con 1 parte di componente B (PVR11 o PVR12)."
+  ],
+  "image": "img/mk_black.jpg",
+  "tds_url": ""
+ },
+ {
+  "slug": "microk-white",
+  "name": "MicroK White",
+  "category": "Microcemento",
+  "short_desc": "La versione bianca del Sistema MicroK: microK5 White con PVR11 o PVR12 White.",
+  "long_desc": "MicroK White è la versione bianca del Sistema MicroK. Ha il proprio componente A, microK5 White, e i propri componenti B, PVR11 White e PVR12 White.",
+  "features": [],
+  "uses": [],
+  "application": [
+   "Si applica come il Sistema MicroK standard: 3 parti in peso di componente A con 1 parte di componente B (PVR11 o PVR12)."
+  ],
+  "image": "img/mk_white.jpg",
+  "tds_url": ""
+ },
+ {
+  "slug": "microk-red",
+  "name": "MicroK Red",
+  "category": "Microcemento",
+  "short_desc": "La versione rossa del Sistema MicroK: microK5 Red con PVR11 o PVR12 Red.",
+  "long_desc": "MicroK Red è la versione rossa del Sistema MicroK. Ha il proprio componente A, microK5 Red, e i propri componenti B, PVR11 Red e PVR12 Red.",
+  "features": [],
+  "uses": [],
+  "application": [
+   "Si applica come il Sistema MicroK standard: 3 parti in peso di componente A con 1 parte di componente B (PVR11 o PVR12)."
+  ],
+  "image": "img/mk_red.jpg",
+  "tds_url": ""
+ },
+ {
+  "slug": "pigmenti-mk",
+  "name": "Pigmenti coloranti MK",
+  "category": "Prodotti complementari",
+  "short_desc": "Pigmenti coloranti per tingere il Sistema MicroK, in 32 tinte identificate dai codici MK.",
+  "long_desc": "Pigmenti coloranti per tingere il Sistema MicroK. Ogni tinta ha un codice MK, riportato sul campione della cartella colori. Il colore si ottiene aggiungendo i pigmenti alla resina (componente B) prima di miscelarla al microcemento. Conviene ordinare la tinta in un unico lotto per evitare differenze di tono.",
+  "features": [],
+  "uses": [],
+  "application": [],
+  "image": "img/chart_microk.jpg",
+  "tds_url": ""
+ },
+ {
+  "slug": "rete-148",
+  "name": "Rete in fibra di vetro 148 g/m²",
+  "category": "Prodotti complementari",
+  "short_desc": "Rete apprettata antialcalina per l'armatura degli intonaci e dei rasanti.",
+  "long_desc": "Rete apprettata antialcalina per l'armatura degli intonaci e dei rasanti.",
+  "features": [],
+  "uses": [],
+  "application": [],
+  "image": "img/rete_148.jpg",
+  "tds_url": ""
+ },
+ {
+  "slug": "rete-103",
+  "name": "Rete in fibra di vetro 103 g/m²",
+  "category": "Prodotti complementari",
+  "short_desc": "Rete apprettata antialcalina per l'armatura di malte a rasare e l'accoppiamento a piastrelle.",
+  "long_desc": "Rete apprettata antialcalina per l'armatura di malte a rasare e per l'accoppiamento a piastrelle con resine viniliche a freddo o a caldo.",
+  "features": [],
+  "uses": [],
+  "application": [],
+  "image": "img/rete_103.jpg",
+  "tds_url": ""
+ },
+ {
+  "slug": "rete-74",
+  "name": "Rete in fibra di vetro 74 g/m²",
+  "category": "Prodotti complementari",
+  "short_desc": "Rete apprettata antialcalina per malte a rasare, resine poliestere ed epossidiche, lastre di marmo.",
+  "long_desc": "Rete apprettata antialcalina per l'armatura di malte a rasare, di resine poliestere ed epossidiche, per il rinforzo di lastre di marmo e per l'accoppiamento a piastrelle e mosaici.",
+  "features": [],
+  "uses": [],
+  "application": [],
+  "image": "img/rete_74.jpg",
+  "tds_url": ""
+ },
+ {
+  "slug": "carbonio-200",
+  "name": "Tessuto in fibra di carbonio 200 g/m²",
+  "category": "Prodotti complementari",
+  "short_desc": "Tessuto in vera fibra di carbonio per il rinforzo di compositi e laminati.",
+  "long_desc": "Tessuto in vera fibra di carbonio per il rinforzo di compositi e laminati con resine epossidiche.",
+  "features": [],
+  "uses": [],
+  "application": [],
+  "image": "img/carbonio.jpg",
+  "tds_url": ""
+ },
+ {
+  "slug": "cartone-rotolo",
+  "name": "Cartone pressato in rotolo",
+  "category": "Prodotti complementari",
+  "short_desc": "Cartone pressato per proteggere pavimenti e superfici in cantiere.",
+  "long_desc": "Cartone pressato per proteggere pavimenti e superfici durante pitture, posa e lavori di cantiere.",
+  "features": [],
+  "uses": [],
+  "application": [],
+  "image": "img/cartone.jpg",
+  "tds_url": ""
+ },
+ {
+  "slug": "telo-4x4",
+  "name": "Telo copritutto 4 × 4 m",
+  "category": "Prodotti complementari",
+  "short_desc": "Telo da cantiere leggero per proteggere mobili e arredi da polvere e schizzi.",
+  "long_desc": "Il telo 4 × 4 m è il classico telo da imbianchino e da cantiere per i piccoli lavori in casa. Leggero e comodo da stendere, copre mobili, suppellettili e arredi durante imbiancature e ristrutturazioni, proteggendoli da polvere e schizzi.",
+  "features": [],
+  "uses": [],
+  "application": [],
+  "image": "img/telo.jpg",
+  "tds_url": ""
+ },
+ {
+  "slug": "secchi-vuoti",
+  "name": "Secchi vuoti",
+  "category": "Prodotti complementari",
+  "short_desc": "Secchi vuoti in plastica con manico, da 2,5 · 6 · 13 · 19 litri.",
+  "long_desc": "Secchi vuoti in plastica con manico, per miscelare, travasare e conservare pitture, malte e resine.",
+  "features": [],
+  "uses": [],
+  "application": [],
+  "image": "img/secchio_render.webp",
+  "tds_url": ""
+ },
+ {
+  "slug": "idrosan",
+  "name": "idroSAN",
+  "category": "Prodotti complementari",
+  "short_desc": "Additivo antimuffa per idropitture murali, per ambienti soggetti a umidità.",
+  "long_desc": "Additivo antimuffa specifico per idropitture murali, ideale per ambienti soggetti a umidità come bagni, cucine, seminterrati, cantine e ambienti esterni. Protegge le pareti dalla muffa e mantiene le superfici più sane e pulite.",
+  "features": [
+   "Previene la formazione di muffa e mantiene le superfici asciutte",
+   "Migliora la resistenza all'umidità, con protezione a lunga durata",
+   "Non altera il colore della pittura",
+   "Facile da miscelare, per interni ed esterni, eco compatibile"
+  ],
+  "uses": [
+   "Idropitture murali in ambienti umidi: bagni, cucine, seminterrati, cantine, ambienti esterni"
+  ],
+  "application": [
+   "Aggiungere l'additivo direttamente all'idropittura e miscelare accuratamente fino a completa omogeneizzazione.",
+   "Applicare con rullo o pennello secondo le modalità abituali dell'idropittura."
+  ],
+  "image": "img/idrosan.webp",
+  "tds_url": ""
+ },
+ {
+  "slug": "easysil",
+  "name": "EasySil 2K",
+  "category": "Prodotti complementari",
+  "short_desc": "Gomma siliconica per stampi di media durezza, 1:1, atossica e facile da usare.",
+  "long_desc": "Silicone bicomponente a poliaddizione con elevata resistenza allo strappo, adatto a modellismo e moldmaking. Permette di realizzare stampi di media durezza (20 Shore A) che riproducono anche i dettagli più piccoli e i sottosquadri.",
+  "features": [
+   "Alte prestazioni: copia fedelmente anche i minimi dettagli e consente un numero maggiore di colate; lo stampo non ha ritiro lineare. È molto fluida, si miscela facilmente e non richiede degasaggio sottovuoto",
+   "Gomma morbida ed elastica con alta resistenza alla lacerazione",
+   "Durata dello stampo: dipende dall'uso (materiali colati, frequenza, ecc.). I materiali abrasivi, come il calcestruzzo, possono consumare rapidamente i dettagli; quelli non abrasivi, come la cera, non li alterano"
+  ],
+  "uses": [],
+  "application": [],
+  "image": "img/easysil.jpg",
+  "tds_url": ""
+ }
+]
