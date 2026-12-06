@@ -48,7 +48,8 @@ Deno.serve(async (req) => {
     const free = S.free_shipping_over ? (subtotal - discount) >= parseFloat(S.free_shipping_over) : false;
     const shipping = free ? 0 : r2(Math.max(parseFloat(S.shipping_flat || "0"), special));
     const base = r2(subtotal - discount + shipping);
-    const vat = r2(base * vatRate), total = r2(base + vat);
+    // prezzi IVA inclusa: il totale è la somma dei prezzi; l'IVA è la quota contenuta
+    const total = base, vat = r2(total - total / (1 + vatRate));
 
     const { data: o, error } = await sb.from("orders").insert({
       user_id, email: b.email, payment_method: b.payment_method, items: lines,

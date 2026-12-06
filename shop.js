@@ -11,7 +11,7 @@ const cart={get(){try{return JSON.parse(localStorage.getItem('ekos_cart')||'[]')
  add(v,q){const c=this.get(),x=c.find(i=>i.id===v.id);x?x.qty=Math.min(x.qty+q,v.stock):c.push({id:v.id,qty:Math.min(q,v.stock),name:v.pname,label:v.label,price:v.price_net,slug:v.pslug,stock:v.stock,im:v.im});this.set(c)}};
 const QV={};
 const card=p=>{QV[p.id]=p;const vs=(p.variants||[]).filter(v=>v.price_net!=null),min=vs.length?Math.min(...vs.map(v=>v.price_net)):null,im=(p.images||[])[0],promo=vs.some(v=>v.compare_at);
- return `<a class="card" href="#/prodotto/${esc(p.slug)}"><div class="im">${p.is_new?'<span class="badge b1">Novità</span>':promo?'<span class="badge b2">Promo</span>':''}${im?`<img loading="lazy" src="${esc(img(im))}" alt="${esc(p.name)}">`:'<span class="noimg">EKOS<br>COATINGS</span>'}</div><div class="tx"><small class="cat">${esc(p.categories?.name||'')}</small><b>${esc(p.name)}</b><small>${esc(p.short_desc||'')}</small><div class="buy"><div class="price">${min!=null?`<span>da</span> ${eur(min)}<em> + IVA</em>`:'Prezzo su richiesta'}</div></div>${vs.length===1&&vs[0].stock>0?`<button class="qa" data-id="${esc(p.id)}">Aggiungi al carrello</button>`:`<span class="qa o">${min!=null?'Scegli confezione':'Scopri'}</span>`}</div></a>`};
+ return `<a class="card" href="#/prodotto/${esc(p.slug)}"><div class="im">${p.is_new?'<span class="badge b1">Novità</span>':promo?'<span class="badge b2">Promo</span>':''}${im?`<img loading="lazy" src="${esc(img(im))}" alt="${esc(p.name)}">`:'<span class="noimg">EKOS<br>COATINGS</span>'}</div><div class="tx"><small class="cat">${esc(p.categories?.name||'')}</small><b>${esc(p.name)}</b><small>${esc(p.short_desc||'')}</small><div class="buy"><div class="price">${min!=null?`<span>da</span> ${eur(min)}<em> IVA incl.</em>`:'Prezzo su richiesta'}</div></div>${vs.length===1&&vs[0].stock>0?`<button class="qa" data-id="${esc(p.id)}">Aggiungi al carrello</button>`:`<span class="qa o">${min!=null?'Scegli confezione':'Scopri'}</span>`}</div></a>`};
 document.addEventListener('click',e=>{const b=e.target.closest('.qa[data-id]');if(!b)return;e.preventDefault();e.stopPropagation();const p=QV[b.dataset.id],v=(p.variants||[]).filter(x=>x.price_net!=null)[0];if(!v)return;cart.add({...v,pname:p.name,pslug:p.slug,im:(p.images||[])[0]||''},1);b.textContent='Aggiunto ✓';b.classList.add('ok');setTimeout(()=>{b.textContent='Aggiungi al carrello';b.classList.remove('ok')},1600)},true);
 const catsBar=cur=>`<div class="cats"><a href="#/" class="${!cur?'on':''}">Tutti</a>${cats.map(c=>`<a href="#/categoria/${esc(c.slug)}" class="${cur===c.slug?'on':''}">${esc(c.name)}</a>`).join('')}</div>`;
 const SEL='*,variants(*),categories(name,slug)';
@@ -21,7 +21,7 @@ async function home(){
  const all=ps||[],f=all.filter(p=>p.featured),n=all.filter(p=>p.is_new),b=all.filter(p=>p.bestseller),promo=all.filter(p=>(p.variants||[]).some(v=>v.compare_at));
  const blk=(t,a,sub)=>a.length?`<section class="sec"><div class="sh"><div><span class="ey">${sub}</span><h2>${t}</h2></div></div><div class="grid">${a.slice(0,8).map(card).join('')}</div></section>`:'';
  const tiles=cats.map(c=>{const p=all.find(x=>x.category_id===c.id&&(x.images||[])[0]),k=all.filter(x=>x.category_id===c.id).length;return k?`<a class="ct" href="#/categoria/${esc(c.slug)}"><span class="ci">${p?`<img loading="lazy" src="${esc(img(p.images[0]))}" alt="">`:''}</span><b>${esc(c.name)}</b><small>${k} prodott${k===1?'o':'i'}</small></a>`:''}).join('');
- const free=S.free_shipping_over?`Spedizione gratuita oltre ${eur(S.free_shipping_over)}`:`Spedizione ${eur(S.shipping_flat)} + IVA`;
+ const free=S.free_shipping_over?`Spedizione gratuita oltre ${eur(S.free_shipping_over)}`:`Spedizione ${eur(S.shipping_flat)}`;
  app.innerHTML=`<section class="hero2"><img src="${C.SITE||'https://ekoscoatings.it'}/img/hero.jpg" alt=""><div class="hx"><span class="ey w">Direttamente dal produttore</span><h1>Materiali professionali<br>direttamente dal produttore</h1><p>Microcementi, resine, pitture e impermeabilizzanti EKOS Coatings, con la guida tecnica di chi li produce.</p><div class="cta"><a class="btn" href="#prodotti">Scopri i prodotti</a><a class="btn w" href="mailto:info@ekoscoatings.it?subject=Richiesta consulenza tecnica">Consulenza tecnica</a></div></div></section>
  <div class="usp"><div><b>${free}</b><small>Consegna in tutta Italia</small></div><div><b>Pagamenti sicuri</b><small>Carta tramite Stripe o bonifico</small></div><div><b>Produttore diretto</b><small>Ekos srl · Gela</small></div><div><b>Supporto tecnico</b><small>+39 379 220 8055</small></div></div>
  ${tiles?`<section class="sec"><div class="sh"><div><span class="ey">Acquista per categoria</span><h2>Le nostre gamme</h2></div></div><div class="cts">${tiles}</div></section>`:''}
@@ -46,7 +46,7 @@ async function product(slug){
  app.innerHTML=`<p style="margin-top:24px;font-size:12px"><a href="#/">Shop</a> / ${p.categories?`<a href="#/categoria/${esc(p.categories.slug)}">${esc(p.categories.name)}</a> / `:''}${esc(p.name)}</p>
  <div class="pd"><div><div class="main">${ims[0]?`<img id="mi" src="${esc(img(ims[0]))}" alt="${esc(p.name)}">`:''}</div><div class="thumbs">${ims.length>1?ims.map(u=>`<img src="${esc(img(u))}" alt="" onclick="document.getElementById('mi').src=this.src">`).join(''):''}</div></div>
  <div><h1>${esc(p.name)}</h1>${p.code?`<small>Codice: ${esc(p.code)}</small>`:''}<p>${esc(p.short_desc||'')}</p>
- ${buyable.length?`<label>Confezione</label><div class="row"><select id="vs">${buyable.map(v=>`<option value="${v.id}">${esc(v.label)} — ${eur(v.price_net)} + IVA${v.stock<1?' (esaurito)':''}</option>`).join('')}</select></div>
+ ${buyable.length?`<label>Confezione</label><div class="row"><select id="vs">${buyable.map(v=>`<option value="${v.id}">${esc(v.label)} — ${eur(v.price_net)} ${v.stock<1?' (esaurito)':''}</option>`).join('')}</select></div>
  <div id="pp" class="price" style="font-size:22px"></div><div id="av" style="font-size:13px;color:var(--mut)"></div>
  <div class="row"><input type="number" id="qty" min="1" value="1" aria-label="Quantità"><button class="btn" id="add">Aggiungi al carrello</button></div><div id="am"></div>`
  :`<div class="msg">Prezzo e disponibilità su richiesta. <a href="mailto:info@ekoscoatings.it?subject=Richiesta ${encodeURIComponent(p.name)}">Scrivici</a></div>`}
@@ -59,14 +59,14 @@ async function product(slug){
   s.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Product',name:p.name,description:p.short_desc,sku:p.code||undefined,image:ims.map(u=>new URL(img(u),location.origin).href),brand:{'@type':'Brand',name:'EKOS Coatings'},
   offers:buyable.map(v=>({'@type':'Offer',sku:v.sku||undefined,priceCurrency:'EUR',price:v.price_net,priceSpecification:{'@type':'PriceSpecification',price:v.price_net,priceCurrency:'EUR',valueAddedTaxIncluded:false},availability:v.stock>0?'https://schema.org/InStock':'https://schema.org/OutOfStock',url:location.href}))});document.head.appendChild(s)}
  if(!buyable.length)return;
- const upd=()=>{const v=buyable.find(x=>x.id===$('#vs').value);$('#pp').innerHTML=(v.compare_at?`<s>${eur(v.compare_at)}</s>`:'')+eur(v.price_net)+' <small style="font-size:12px">+ IVA '+S.vat_rate+'%</small>';
+ const upd=()=>{const v=buyable.find(x=>x.id===$('#vs').value);$('#pp').innerHTML=(v.compare_at?`<s>${eur(v.compare_at)}</s>`:'')+eur(v.price_net)+' <small style="font-size:12px">IVA '+S.vat_rate+'% inclusa</small>';
   $('#av').textContent=v.stock>0?(v.stock>10?'Disponibile':'Disponibili: '+v.stock+' pz'):'Non disponibile';$('#add').disabled=v.stock<1;$('#qty').max=v.stock};
  $('#vs').onchange=upd;upd();
  $('#add').onclick=()=>{const v=buyable.find(x=>x.id===$('#vs').value),q=Math.max(1,parseInt($('#qty').value)||1);cart.add({...v,pname:p.name,pslug:p.slug,im:ims[0]||''},q);$('#am').innerHTML='<div class="msg">Aggiunto al carrello. <a href="#/carrello">Vai al carrello</a></div>'}}
 function totals(c,disc){
  const sub=c.reduce((a,i)=>a+i.price*i.qty,0),d=Math.min(disc||0,sub),free=S.free_shipping_over&&(sub-d)>=parseFloat(S.free_shipping_over),
- ship=c.length?(free?0:parseFloat(S.shipping_flat)):0,base=sub-d+ship,vat=base*parseFloat(S.vat_rate)/100;return{sub,d,ship,vat,total:base+vat}}
-const tot=t=>`<table class="tot" style="width:100%"><tr><td>Subtotale (IVA esclusa)</td><td style="text-align:right">${eur(t.sub)}</td></tr>${t.d?`<tr><td>Sconto</td><td style="text-align:right">−${eur(t.d)}</td></tr>`:''}<tr><td>Spedizione</td><td style="text-align:right">${t.ship?eur(t.ship):'Gratuita'}</td></tr><tr><td>IVA ${S.vat_rate}%</td><td style="text-align:right">${eur(t.vat)}</td></tr><tr><td>Totale</td><td style="text-align:right">${eur(t.total)}</td></tr></table>`;
+ ship=c.length?(free?0:parseFloat(S.shipping_flat)):0,base=sub-d+ship,r=parseFloat(S.vat_rate)/100,vat=base-base/(1+r);return{sub,d,ship,vat,total:base}}
+const tot=t=>`<table class="tot" style="width:100%"><tr><td>Subtotale</td><td style="text-align:right">${eur(t.sub)}</td></tr>${t.d?`<tr><td>Sconto</td><td style="text-align:right">−${eur(t.d)}</td></tr>`:''}<tr><td>Spedizione</td><td style="text-align:right">${t.ship?eur(t.ship):'Gratuita'}</td></tr><tr><td>di cui IVA ${S.vat_rate}%</td><td style="text-align:right">${eur(t.vat)}</td></tr><tr><td>Totale</td><td style="text-align:right">${eur(t.total)}</td></tr></table>`;
 const stp=n=>`<div class="steps">${['Carrello','Dati e pagamento','Conferma'].map((t,i)=>`<span class="${i+1===n?'on':i+1<n?'dn':''}"><i>${i+1}</i>${t}</span>`).join('')}</div>`;
 const trust=`<ul class="trust"><li>Pagamento sicuro con carta (Stripe) o bonifico</li><li>Spedizione in tutta Italia</li><li>Assistenza tecnica: +39 379 220 8055</li></ul>`;
 function cartPage(){const c=cart.get();
@@ -109,7 +109,7 @@ window.Shop={search(f){const q=f.q.value.trim();if(q)location.hash='#/cerca/'+en
 (async()=>{cart.badge();if(!sb)return setup();
  const [{data:st},{data:ct}]=await Promise.all([sb.from('settings').select('*'),sb.from('categories').select('*').order('position').order('name')]);
  (st||[]).forEach(x=>S[x.key]=x.value);cats=ct||[];
- const fr=S.free_shipping_over?`Spedizione gratuita oltre ${eur(S.free_shipping_over)}`:`Spedizione a tariffa fissa ${eur(S.shipping_flat)} + IVA`;
+ const fr=S.free_shipping_over?`Spedizione gratuita oltre ${eur(S.free_shipping_over)}`:`Spedizione a tariffa fissa ${eur(S.shipping_flat)}`;
  $('#ann').innerHTML=`<span>${fr}</span><span>Pagamento sicuro con carta o bonifico</span><span>Consulenza tecnica: +39 379 220 8055</span>`;
  $('#catnav').innerHTML=`<a href="#/">Tutti i prodotti</a>${cats.map(c=>`<a href="#/categoria/${esc(c.slug)}">${esc(c.name)}</a>`).join('')}`;
  window.addEventListener('hashchange',route);route()})();

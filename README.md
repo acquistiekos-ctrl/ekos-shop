@@ -19,8 +19,8 @@ Il sito attuale e il link /shop verso eBay NON sono toccati.
 7. **Admin** `/shop-test/admin.html` › *prodotti* › "Importa i 61 prodotti del sito" (arrivano nascosti e senza prezzo, con descrizioni, caratteristiche e schede tecniche già presenti sul sito). Per ogni prodotto aggiungi formati, prezzi, giacenze, scheda di sicurezza e attivalo.
 
 ## Regole già impostate
-IVA 22%, spedizione 9,99 € (IVA esclusa, modificabile in Admin › impostazioni, con soglia di gratuità e costo particolare per prodotto), bonifico su IBAN indicato in schema.sql (modificabile da Admin).
-I prezzi sono salvati IVA esclusa; l'IVA si aggiunge al carrello. Prezzi, sconti, stock e totali sono ricalcolati dal server: il browser non può alterarli.
+IVA 22%, spedizione 9,99 € (IVA inclusa, modificabile in Admin › impostazioni, con soglia di gratuità e costo particolare per prodotto), bonifico su IBAN indicato in schema.sql (modificabile da Admin).
+I prezzi inseriti e mostrati sono IVA INCLUSA (come su eBay); nel riepilogo l'IVA è indicata come quota contenuta nel totale. Prezzi, sconti, stock e totali sono ricalcolati dal server: il browser non può alterarli.
 Un prodotto senza prezzo non è acquistabile (mostra "Prezzo su richiesta").
 
 ## Prima della pubblicazione (da fare)
