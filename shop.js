@@ -18,15 +18,21 @@ const SEL='*,variants(*),categories(name,slug)';
 function setup(){app.innerHTML=`<div class="msg err" style="margin-top:30px"><b>Shop non ancora configurato.</b> Compila <code>config.js</code> con i dati del progetto Supabase (vedi README).</div>`}
 async function home(){
  const {data:ps}=await sb.from('products').select(SEL).eq('active',true).order('name');
- const all=ps||[],f=all.filter(p=>p.featured),n=all.filter(p=>p.is_new),b=all.filter(p=>p.bestseller),promo=all.filter(p=>(p.variants||[]).some(v=>v.compare_at));
- const blk=(t,a,sub)=>a.length?`<section class="sec"><div class="sh"><div><span class="ey">${sub}</span><h2>${t}</h2></div></div><div class="grid">${a.slice(0,8).map(card).join('')}</div></section>`:'';
- const tiles=cats.map(c=>{const p=all.find(x=>x.category_id===c.id&&(x.images||[])[0]),k=all.filter(x=>x.category_id===c.id).length;return k?`<a class="ct" href="#/categoria/${esc(c.slug)}"><span class="ci">${p?`<img loading="lazy" src="${esc(img(p.images[0]))}" alt="">`:''}</span><b>${esc(c.name)}</b><small>${k} prodott${k===1?'o':'i'}</small></a>`:''}).join('');
+ const all=ps||[],buy=p=>(p.variants||[]).some(v=>v.price_net!=null&&v.stock>0);
+ const top=[...all.filter(p=>p.bestseller),...all.filter(p=>p.featured&&!p.bestseller),...all.filter(p=>buy(p)&&!p.bestseller&&!p.featured)].slice(0,8);
+ const news=all.filter(p=>p.is_new),promo=all.filter(p=>(p.variants||[]).some(v=>v.compare_at));
+ const blk=(t,a,sub,more)=>a.length?`<section class="sec"><div class="sh"><div><span class="ey">${sub}</span><h2>${t}</h2></div>${more?`<a class="all" href="${more}">Vedi tutto →</a>`:''}</div><div class="grid">${a.slice(0,8).map(card).join('')}</div></section>`:'';
+ const tiles=cats.map(c=>{const k=all.filter(x=>x.category_id===c.id),p=k.find(x=>(x.images||[])[0]);return k.length?`<a class="ct" href="#/categoria/${esc(c.slug)}"><span class="ci">${p?`<img loading="lazy" src="${esc(img(p.images[0]))}" alt="">`:''}</span><b>${esc(c.name)}</b><small>${k.length} prodott${k.length===1?'o':'i'}</small><em>Acquista →</em></a>`:''}).join('');
+ const rows=cats.map(c=>{const k=all.filter(x=>x.category_id===c.id);return k.length?blk(esc(c.name),k,'Gamma','#/categoria/'+c.slug):''}).join('');
  const free=S.free_shipping_over?`Spedizione gratuita oltre ${eur(S.free_shipping_over)}`:`Spedizione ${eur(S.shipping_flat)}`;
- app.innerHTML=`<section class="hero2"><img src="${C.SITE||'https://ekoscoatings.it'}/img/hero.jpg" alt=""><div class="hx"><span class="ey w">Direttamente dal produttore</span><h1>Materiali professionali<br>direttamente dal produttore</h1><p>Microcementi, resine, pitture e impermeabilizzanti EKOS Coatings, con la guida tecnica di chi li produce.</p><div class="cta"><a class="btn" href="#prodotti">Scopri i prodotti</a><a class="btn w" href="mailto:info@ekoscoatings.it?subject=Richiesta consulenza tecnica">Consulenza tecnica</a></div></div></section>
- <div class="usp"><div><b>${free}</b><small>Consegna in tutta Italia</small></div><div><b>Pagamenti sicuri</b><small>Carta tramite Stripe o bonifico</small></div><div><b>Produttore diretto</b><small>Ekos srl · Gela</small></div><div><b>Supporto tecnico</b><small>+39 379 220 8055</small></div></div>
- ${tiles?`<section class="sec"><div class="sh"><div><span class="ey">Acquista per categoria</span><h2>Le nostre gamme</h2></div></div><div class="cts">${tiles}</div></section>`:''}
- ${blk('In evidenza',f,'Selezione')}${blk('Novità',n,'Appena arrivati')}${blk('I più venduti',b,'Scelti dai professionisti')}${blk('Promozioni',promo,'Offerte')}
- <section class="sec" id="prodotti"><div class="sh"><div><span class="ey">Catalogo completo</span><h2>Tutti i prodotti</h2></div></div>${catsBar()}<div class="grid">${all.map(card).join('')||'<p>I prodotti saranno presto disponibili.</p>'}</div></section>
+ app.innerHTML=`<section class="hero2"><img src="${C.SITE||'https://ekoscoatings.it'}/img/hero.jpg" alt=""><div class="hx"><span class="ey w">Direttamente dal produttore</span><h1>Materiali professionali<br>direttamente dal produttore</h1><p>Microcementi, resine, pitture e impermeabilizzanti EKOS Coatings, con la guida tecnica di chi li produce.</p><div class="cta"><a class="btn" href="#top-seller">Scopri i prodotti</a><a class="btn w" href="tel:+393792208055">Consulenza tecnica</a></div></div></section>
+ <div id="top-seller">${blk('I nostri top seller',top,'Più richiesti')}</div>
+ ${tiles?`<section class="sec"><div class="sh"><div><span class="ey">Acquista per categoria</span><h2>Le nostre categorie</h2></div></div><div class="cts">${tiles}</div></section>`:''}
+ ${blk('Novità',news,'Appena arrivati')}${blk('Promozioni',promo,'Offerte')}
+ <div class="usp"><div><b>Acquisto semplice</b><small>Scegli, aggiungi al carrello, paga</small></div><div><b>${free}</b><small>Consegna in tutta Italia</small></div><div><b>Assistenza tecnica</b><small>+39 379 220 8055</small></div><div><b>Produttore diretto</b><small>Ekos srl · Gela</small></div></div>
+ <div id="prodotti">${rows}</div>
+ <section class="sec"><div class="sh"><div><span class="ey">Perché EKOS Coatings</span><h2>Tutto quello che serve per il tuo cantiere</h2></div></div>
+ <div class="svc"><div><b>Pagamenti sicuri</b><p>Carta di credito e debito tramite Stripe, oppure bonifico bancario.</p></div><div><b>Spedizioni</b><p>${free} in tutta Italia, con tariffa fissa di ${eur(S.shipping_flat)} sotto soglia.</p></div><div><b>Schede tecniche e di sicurezza</b><p>Scarica TDS e SDS dalla pagina di ogni prodotto.</p></div><div><b>Consulenza dell'ufficio tecnico</b><p>Cicli di applicazione, quantità e compatibilità tra prodotti.</p></div></div></section>
  <section class="help"><div><span class="ey">Hai bisogno di aiuto nella scelta?</span><h2>Il nostro ufficio tecnico ti affianca</h2><p>Per cicli di applicazione, quantità e compatibilità tra prodotti. Rivolto a privati, applicatori, imprese e rivendite.</p></div><div class="cta"><a class="btn" href="mailto:info@ekoscoatings.it">Scrivici</a><a class="btn w" href="tel:+393792208055">+39 379 220 8055</a></div></section>`;
  document.title='EKOS Coatings · Microcementi, resine e pitture'}
 async function category(slug){
@@ -51,18 +57,21 @@ async function product(slug){
  <div class="row"><input type="number" id="qty" min="1" value="1" aria-label="Quantità"><button class="btn" id="add">Aggiungi al carrello</button></div><div id="am"></div>`
  :`<div class="msg">Prezzo e disponibilità su richiesta. <a href="mailto:info@ekoscoatings.it?subject=Richiesta ${encodeURIComponent(p.name)}">Scrivici</a></div>`}
  <div class="dl">${p.tds_url?`<a href="${esc(img(p.tds_url))}" target="_blank" rel="noopener">Scheda tecnica (PDF)</a>`:''}${p.sds_url?`<a href="${esc(img(p.sds_url))}" target="_blank" rel="noopener">Scheda di sicurezza (PDF)</a>`:''}</div></div></div>
- ${p.long_desc?`<h2>Descrizione</h2><p>${esc(p.long_desc)}</p>`:''}${(p.features||[]).length?`<h2>Caratteristiche principali</h2>${li(p.features)}`:''}${(p.uses||[]).length?`<h2>Destinazioni d'uso</h2>${li(p.uses)}`:''}${(p.application||[]).length?`<h2>Modalità di applicazione</h2>${li(p.application)}`:''}`;
+ <div id="tabs"></div>${p.long_desc?`<h2>Descrizione</h2><p>${esc(p.long_desc)}</p>`:''}${(p.features||[]).length?`<h2>Caratteristiche principali</h2>${li(p.features)}`:''}${(p.uses||[]).length?`<h2>Destinazioni d'uso</h2>${li(p.uses)}`:''}${(p.application||[]).length?`<h2>Modalità di applicazione</h2>${li(p.application)}`:''}`;
  document.title=(p.seo_title||p.name+' · EKOS Coatings');
+ relatedFor(p);
  let m=document.querySelector('meta[name=description]');if(m)m.content=p.seo_desc||p.short_desc||'';
  document.querySelectorAll('script[data-ld]').forEach(x=>x.remove());
  if(buyable.length){const s=document.createElement('script');s.type='application/ld+json';s.dataset.ld=1;
   s.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Product',name:p.name,description:p.short_desc,sku:p.code||undefined,image:ims.map(u=>new URL(img(u),location.origin).href),brand:{'@type':'Brand',name:'EKOS Coatings'},
-  offers:buyable.map(v=>({'@type':'Offer',sku:v.sku||undefined,priceCurrency:'EUR',price:v.price_net,priceSpecification:{'@type':'PriceSpecification',price:v.price_net,priceCurrency:'EUR',valueAddedTaxIncluded:false},availability:v.stock>0?'https://schema.org/InStock':'https://schema.org/OutOfStock',url:location.href}))});document.head.appendChild(s)}
+  offers:buyable.map(v=>({'@type':'Offer',sku:v.sku||undefined,priceCurrency:'EUR',price:v.price_net,priceSpecification:{'@type':'PriceSpecification',price:v.price_net,priceCurrency:'EUR',valueAddedTaxIncluded:true},availability:v.stock>0?'https://schema.org/InStock':'https://schema.org/OutOfStock',url:location.href}))});document.head.appendChild(s)}
  if(!buyable.length)return;
  const upd=()=>{const v=buyable.find(x=>x.id===$('#vs').value);if(v.image&&$('#mi'))$('#mi').src=img(v.image);$('#pp').innerHTML=(v.compare_at?`<s>${eur(v.compare_at)}</s>`:'')+eur(v.price_net)+' <small style="font-size:12px">IVA '+S.vat_rate+'% inclusa</small>';
   $('#av').textContent=v.stock>0?(v.stock>10?'Disponibile':'Disponibili: '+v.stock+' pz'):'Non disponibile';$('#add').disabled=v.stock<1;$('#qty').max=v.stock};
  $('#vs').onchange=upd;upd();
  $('#add').onclick=()=>{const v=buyable.find(x=>x.id===$('#vs').value),q=Math.max(1,parseInt($('#qty').value)||1);cart.add({...v,pname:p.name,pslug:p.slug,im:v.image||ims[0]||''},q);$('#am').innerHTML='<div class="msg">Aggiunto al carrello. <a href="#/carrello">Vai al carrello</a></div>'}}
+async function relatedFor(p){if(!p.category_id)return;const {data}=await sb.from('products').select(SEL).eq('active',true).eq('category_id',p.category_id).neq('id',p.id).limit(4);
+ if(data&&data.length&&app.querySelector('#tabs'))app.querySelector('#tabs').outerHTML=`<section class="sec"><div class="sh"><div><span class="ey">Dalla stessa categoria</span><h2>Potrebbe interessarti</h2></div></div><div class="grid">${data.map(card).join('')}</div></section>`;}
 function totals(c,disc){
  const sub=c.reduce((a,i)=>a+i.price*i.qty,0),d=Math.min(disc||0,sub),free=S.free_shipping_over&&(sub-d)>=parseFloat(S.free_shipping_over),
  ship=c.length?(free?0:parseFloat(S.shipping_flat)):0,base=sub-d+ship,r=parseFloat(S.vat_rate)/100,vat=base-base/(1+r);return{sub,d,ship,vat,total:base}}
@@ -111,6 +120,7 @@ window.Shop={search(f){const q=f.q.value.trim();if(q)location.hash='#/cerca/'+en
  (st||[]).forEach(x=>S[x.key]=x.value);cats=ct||[];
  const fr=S.free_shipping_over?`Spedizione gratuita oltre ${eur(S.free_shipping_over)}`:`Spedizione a tariffa fissa ${eur(S.shipping_flat)}`;
  $('#ann').innerHTML=`<span>${fr}</span><span>Pagamento sicuro con carta o bonifico</span><span>Consulenza tecnica: +39 379 220 8055</span>`;
- $('#catnav').innerHTML=`<a href="#/">Tutti i prodotti</a>${cats.map(c=>`<a href="#/categoria/${esc(c.slug)}">${esc(c.name)}</a>`).join('')}`;
+ $('#catnav').innerHTML=`<a href="#/">Tutti i prodotti</a>${cats.map(c=>`<div class="mm"><a href="#/categoria/${esc(c.slug)}">${esc(c.name)}</a><div class="mmp" data-c="${c.id}"></div></div>`).join('')}<a href="#/cerca/kit">Kit</a>`;
+ sb.from('products').select('name,slug,category_id').eq('active',true).order('name').then(({data})=>{(data||[]).forEach(p=>{const m=document.querySelector('.mmp[data-c="'+p.category_id+'"]');if(m)m.insertAdjacentHTML('beforeend',`<a href="#/prodotto/${esc(p.slug)}">${esc(p.name)}</a>`)});document.querySelectorAll('.mmp').forEach(m=>{const c=cats.find(x=>String(x.id)===m.dataset.c);if(!c)return;if(!m.children.length)m.closest('.mm').classList.add('nomm');else m.insertAdjacentHTML('beforeend',`<a class="va" href="#/categoria/${esc(c.slug)}">Vedi tutto →</a>`)})});
  window.addEventListener('hashchange',route);route()})();
 })();
