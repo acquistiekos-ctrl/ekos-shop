@@ -12,8 +12,12 @@ const cart={get(){try{return JSON.parse(localStorage.getItem('ekos_cart')||'[]')
 const QV={};
 const card=p=>{QV[p.id]=p;const vs=(p.variants||[]).filter(v=>v.price_net!=null),min=vs.length?Math.min(...vs.map(v=>v.price_net)):null,im=(p.images||[])[0],promo=vs.some(v=>v.compare_at);
  return `<a class="card" href="#/prodotto/${esc(p.slug)}"><div class="im">${p.is_new?'<span class="badge b1">Novità</span>':promo?'<span class="badge b2">Promo</span>':''}${im?`<img loading="lazy" src="${esc(img(im))}" alt="${esc(p.name)}">`:'<span class="noimg">EKOS<br>COATINGS</span>'}</div><div class="tx"><small class="cat">${esc(p.categories?.name||'')}</small><b>${esc(p.name)}</b><small>${esc(p.short_desc||'')}</small><div class="buy"><div class="price">${min!=null?`<span>da</span> ${eur(min)}<em> IVA incl.</em>`:'Prezzo su richiesta'}</div></div>${vs.length===1&&vs[0].stock>0?`<button class="qa" data-id="${esc(p.id)}">Aggiungi al carrello</button>`:`<span class="qa o">${min!=null?'Scegli confezione':'Scopri'}</span>`}</div></a>`};
-document.addEventListener('click',e=>{const b=e.target.closest('.qa[data-id]');if(!b)return;e.preventDefault();e.stopPropagation();const p=QV[b.dataset.id],v=(p.variants||[]).filter(x=>x.price_net!=null)[0];if(!v)return;cart.add({...v,pname:p.name,pslug:p.slug,im:(p.images||[])[0]||''},1);b.textContent='Aggiunto ✓';b.classList.add('ok');setTimeout(()=>{b.textContent='Aggiungi al carrello';b.classList.remove('ok')},1600)},true);
+document.addEventListener('click',e=>{const b=e.target.closest('.qa[data-id]');if(!b)return;e.preventDefault();e.stopPropagation();const p=QV[b.dataset.id],v=(p.variants||[]).filter(x=>x.price_net!=null)[0];if(!v)return;cart.add({...v,pname:p.name,pslug:p.slug,im:(p.images||[])[0]||''},1);b.textContent='Aggiunto ✓';b.classList.add('ok');openDrawer();setTimeout(()=>{b.textContent='Aggiungi al carrello';b.classList.remove('ok')},1600)},true);
 document.addEventListener('click',e=>{const a=e.target.closest('[data-sc]');if(!a)return;e.preventDefault();const t=document.getElementById(a.dataset.sc);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
+function openDrawer(){let d=document.getElementById('dr');if(!d){d=document.createElement('div');d.id='dr';d.innerHTML='<div class="dbg" data-x></div><aside class="dp" role="dialog" aria-label="Carrello"></aside>';document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target.closest('[data-x]'))d.classList.remove('on')});document.addEventListener('keydown',e=>{if(e.key==='Escape')d.classList.remove('on')})}
+ const c=cart.get(),t=totals(c),n=c.reduce((a,i)=>a+i.qty,0),fs=parseFloat(S.free_shipping_over)||0,left=fs-(t.sub-t.d);
+ d.querySelector('.dp').innerHTML=`<div class="dh"><b>Carrello (${n})</b><button type="button" data-x aria-label="Chiudi">×</button></div>${fs?`<div class="dfs">${left>0?`Ti mancano <b>${eur(left)}</b> per la spedizione gratuita`:'<b>Spedizione gratuita</b> sul tuo ordine'}<span><i style="width:${Math.min(100,Math.max(0,(t.sub-t.d)/fs*100))}%"></i></span></div>`:''}<div class="di">${c.map(i=>`<div class="d1">${i.im?`<img src="${esc(img(i.im))}" alt="">`:'<span></span>'}<div><b>${esc(i.name)}</b><small>${esc(i.label)}</small><em>${i.qty} × ${eur(i.price)}</em></div><strong>${eur(i.qty*i.price)}</strong></div>`).join('')||'<p>Il carrello è vuoto.</p>'}</div><div class="df"><div class="dt"><span>Subtotale (IVA incl.)</span><b>${eur(t.sub)}</b></div><small>Spedizione e codice sconto al checkout.</small><a class="btn" href="#/checkout" data-x>Vai al checkout</a><a class="btn o" href="#/carrello" data-x>Vedi il carrello</a></div>`;
+ d.classList.add('on')}
 const catsBar=cur=>`<div class="cats"><a href="#/" class="${!cur?'on':''}">Tutti</a>${cats.map(c=>`<a href="#/categoria/${esc(c.slug)}" class="${cur===c.slug?'on':''}">${esc(c.name)}</a>`).join('')}</div>`;
 const SEL='*,variants(*),categories(name,slug)';
 function setup(){app.innerHTML=`<div class="msg err" style="margin-top:30px"><b>Shop non ancora configurato.</b> Compila <code>config.js</code> con i dati del progetto Supabase (vedi README).</div>`}
@@ -38,14 +42,37 @@ async function home(){
  <div class="svc"><div><b>Pagamenti sicuri</b><p>Carta, Apple Pay, Google Pay, Revolut Pay, Klarna e Satispay tramite Stripe, oppure bonifico bancario.</p></div><div><b>Spedizioni</b><p>${free} in tutta Italia, con tariffa fissa di ${eur(S.shipping_flat)} sotto soglia.</p></div><div><b>Schede tecniche e di sicurezza</b><p>Scarica TDS e SDS dalla pagina di ogni prodotto.</p></div><div><b>Consulenza dell'ufficio tecnico</b><p>Cicli di applicazione, quantità e compatibilità tra prodotti.</p></div></div></section>
  <section class="help"><div><span class="ey">Hai bisogno di aiuto nella scelta?</span><h2>Il nostro ufficio tecnico ti affianca</h2><p>Per cicli di applicazione, quantità e compatibilità tra prodotti. Rivolto a privati, applicatori, imprese e rivendite.</p></div><div class="cta"><a class="btn" href="mailto:info@ekoscoatings.it">Scrivici</a><a class="btn w" href="tel:+393792208055">+39 379 220 8055</a></div></section>`;
  document.title='EKOS Coatings · Microcementi, resine e pitture'}
+function listing(title,ps,o={}){
+ const mp=p=>{const v=(p.variants||[]).filter(x=>x.price_net!=null);return v.length?Math.min(...v.map(x=>+x.price_net)):null};
+ const ok=p=>(p.variants||[]).some(v=>v.price_net!=null&&v.stock>0),pro=p=>(p.variants||[]).some(v=>v.compare_at);
+ const R={a:[0,20],b:[20,50],c:[50,100],d:[100,1e9]},RL={all:'Tutti i prezzi',a:'Fino a 20 €',b:'20 – 50 €',c:'50 – 100 €',d:'Oltre 100 €'};
+ const cs=[...new Map(ps.filter(p=>p.categories?.name).map(p=>[p.category_id,p.categories.name]))];
+ const st={sort:'name',pr:'all',stock:false,promo:false,nw:false,cat:new Set(),n:24};
+ const so={name:(a,b)=>a.name.localeCompare(b.name,'it'),asc:(a,b)=>(mp(a)??1e9)-(mp(b)??1e9),desc:(a,b)=>(mp(b)??-1)-(mp(a)??-1),nw:(a,b)=>(b.is_new?1:0)-(a.is_new?1:0)||a.name.localeCompare(b.name,'it')};
+ const view=()=>ps.filter(p=>{if(st.stock&&!ok(p))return false;if(st.promo&&!pro(p))return false;if(st.nw&&!p.is_new)return false;if(st.cat.size&&!st.cat.has(p.category_id))return false;if(st.pr!=='all'){const m=mp(p);if(m==null||m<R[st.pr][0]||m>=R[st.pr][1])return false}return true}).sort(so[st.sort]);
+ const catBox=o.cats!==false&&cs.length>1?`<fieldset><legend>Categoria</legend>${cs.map(([id,n])=>`<label class="ck"><input type="checkbox" name="cat" value="${esc(id)}"><span>${esc(n)}</span><i>${ps.filter(p=>p.category_id===id).length}</i></label>`).join('')}</fieldset>`:'';
+ app.innerHTML=`<p class="bc"><a href="#/">Home</a> › ${esc(o.crumb||title)}</p><h1 class="lt">${esc(title)}</h1>
+ <div class="lst"><form class="flt" id="flt" onsubmit="return false">${catBox}
+ <fieldset><legend>Prezzo</legend>${Object.entries(RL).map(([k,l])=>`<label class="ck"><input type="radio" name="pr" value="${k}" ${k==='all'?'checked':''}><span>${l}</span></label>`).join('')}</fieldset>
+ <fieldset><legend>Disponibilità e offerte</legend><label class="ck"><input type="checkbox" name="stock"><span>Solo disponibili</span></label><label class="ck"><input type="checkbox" name="promo"><span>In promozione</span></label><label class="ck"><input type="checkbox" name="nw"><span>Novità</span></label></fieldset>
+ <button type="reset" class="rst" id="rst">Azzera filtri</button></form>
+ <section><div class="lbar"><button type="button" class="btn o fbtn" id="fb">Filtri</button><span id="cnt"></span><label class="so">Ordina per <select id="so"><option value="name">Nome A–Z</option><option value="asc">Prezzo crescente</option><option value="desc">Prezzo decrescente</option><option value="nw">Novità</option></select></label></div>
+ <div class="grid" id="lg"></div><div id="more" class="more"></div></section></div>`;
+ const draw=()=>{const v=view();$('#cnt').textContent=v.length+(v.length===1?' prodotto':' prodotti');$('#lg').innerHTML=v.slice(0,st.n).map(card).join('')||'<p>Nessun prodotto con questi filtri.</p>';$('#more').innerHTML=v.length>st.n?`<button class="btn o" id="mb">Mostra altri (${v.length-st.n})</button>`:'';const m=$('#mb');if(m)m.onclick=()=>{st.n+=24;draw()}};
+ const rd=()=>{const f=$('#flt');st.pr=(f.querySelector('[name=pr]:checked')||{}).value||'all';st.stock=!!f.stock?.checked;st.promo=!!f.promo?.checked;st.nw=!!f.nw?.checked;st.cat=new Set([...f.querySelectorAll('[name=cat]:checked')].map(x=>x.value));st.n=24;draw()};
+ $('#flt').addEventListener('change',rd);$('#rst').onclick=()=>setTimeout(rd,0);
+ $('#so').onchange=e=>{st.sort=e.target.value;draw()};$('#fb').onclick=()=>$('#flt').classList.toggle('open');draw()}
 async function category(slug){
  const c=cats.find(x=>x.slug===slug);if(!c)return app.innerHTML='<p>Categoria non trovata.</p>';
  const {data:ps}=await sb.from('products').select(SEL).eq('active',true).eq('category_id',c.id).order('name');
- app.innerHTML=`<h1 style="margin-top:30px">${esc(c.name)}</h1>${catsBar(slug)}<div class="grid">${(ps||[]).map(card).join('')||'<p>Nessun prodotto in questa categoria.</p>'}</div>`;document.title=c.name+' · EKOS Coatings'}
+ listing(c.name,ps||[],{cats:false});document.title=c.name+' · EKOS Coatings'}
+async function catalogo(){
+ const {data:ps}=await sb.from('products').select(SEL).eq('active',true).order('name');
+ listing('Tutti i prodotti',ps||[]);document.title='Tutti i prodotti · EKOS Coatings'}
 async function find(q){
  const t=q.replace(/[%,()]/g,' ').trim();
  const {data:ps}=await sb.from('products').select(SEL).eq('active',true).or(`name.ilike.%${t}%,short_desc.ilike.%${t}%,code.ilike.%${t}%`).order('name');
- app.innerHTML=`<h1 style="margin-top:30px">Risultati per “${esc(q)}”</h1><div class="grid">${(ps||[]).map(card).join('')||'<p>Nessun prodotto trovato.</p>'}</div>`}
+ listing('Risultati per “'+q+'”',ps||[],{crumb:'Ricerca'})}
 async function product(slug){
  const {data:p}=await sb.from('products').select(SEL).eq('slug',slug).eq('active',true).maybeSingle();
  if(!p)return app.innerHTML='<p style="margin-top:30px">Prodotto non trovato.</p>';
@@ -72,7 +99,7 @@ async function product(slug){
  const upd=()=>{const v=buyable.find(x=>x.id===$('#vs').value);if(v.image&&$('#mi'))$('#mi').src=img(v.image);$('#pp').innerHTML=(v.compare_at?`<s>${eur(v.compare_at)}</s>`:'')+eur(v.price_net)+' <small style="font-size:12px">IVA '+S.vat_rate+'% inclusa</small>';
   $('#av').textContent=v.stock>0?(v.stock>10?'Disponibile':'Disponibili: '+v.stock+' pz'):'Non disponibile';$('#add').disabled=v.stock<1;$('#qty').max=v.stock};
  $('#vs').onchange=upd;upd();
- $('#add').onclick=()=>{const v=buyable.find(x=>x.id===$('#vs').value),q=Math.max(1,parseInt($('#qty').value)||1);cart.add({...v,pname:p.name,pslug:p.slug,im:v.image||ims[0]||''},q);$('#am').innerHTML='<div class="msg">Aggiunto al carrello. <a href="#/carrello">Vai al carrello</a></div>'}}
+ $('#add').onclick=()=>{const v=buyable.find(x=>x.id===$('#vs').value),q=Math.max(1,parseInt($('#qty').value)||1);cart.add({...v,pname:p.name,pslug:p.slug,im:v.image||ims[0]||''},q);$('#am').innerHTML='<div class="msg">Aggiunto al carrello. <a href="#/carrello">Vai al carrello</a></div>';openDrawer()}}
 async function relatedFor(p){if(!p.category_id)return;const {data}=await sb.from('products').select(SEL).eq('active',true).eq('category_id',p.category_id).neq('id',p.id).limit(4);
  if(data&&data.length&&app.querySelector('#tabs'))app.querySelector('#tabs').outerHTML=`<section class="sec"><div class="sh"><div><span class="ey">Dalla stessa categoria</span><h2>Potrebbe interessarti</h2></div></div><div class="grid">${data.map(card).join('')}</div></section>`;}
 function totals(c,disc){
@@ -116,7 +143,7 @@ async function account(){const {data:{session}}=await sb.auth.getSession();
 function info(k){const L=(window.LEGAL||{})[k];if(!L)return home();document.title=L.t+' – EKOS Coatings';app.innerHTML=`<div class="legal"><p class="crumb"><a href="#/">Home</a> › ${esc(L.t)}</p><h1>${esc(L.t)}</h1>${L.h}</div>`}
 async function route(){
  if(!sb)return setup();const h=location.hash.replace(/^#\/?/,'').split('/'),[a,b]=h;window.scrollTo(0,0);
- try{if(!a)await home();else if(a==='categoria')await category(b);else if(a==='prodotto')await product(b);else if(a==='cerca')await find(decodeURIComponent(b||''));else if(a==='carrello')cartPage();else if(a==='checkout')await checkout();else if(a==='grazie')thanks(b);else if(a==='account')await account();else if(a==='info')info(b);else await home()}
+ try{if(!a)await home();else if(a==='categoria')await category(b);else if(a==='prodotto')await product(b);else if(a==='catalogo')await catalogo();else if(a==='cerca')await find(decodeURIComponent(b||''));else if(a==='carrello')cartPage();else if(a==='checkout')await checkout();else if(a==='grazie')thanks(b);else if(a==='account')await account();else if(a==='info')info(b);else await home()}
  catch(e){app.innerHTML='<div class="msg err" style="margin-top:30px">Errore di caricamento. Riprova più tardi.</div>';console.error(e)}}
 window.Shop={search(f){const q=f.q.value.trim();if(q)location.hash='#/cerca/'+encodeURIComponent(q);return false}};
 (async()=>{cart.badge();if(!sb)return setup();
@@ -124,7 +151,7 @@ window.Shop={search(f){const q=f.q.value.trim();if(q)location.hash='#/cerca/'+en
  (st||[]).forEach(x=>S[x.key]=x.value);cats=ct||[];
  const fr=S.free_shipping_over?`Spedizione gratuita oltre ${eur(S.free_shipping_over)}`:`Spedizione a tariffa fissa ${eur(S.shipping_flat)}`;
  $('#ann').innerHTML=`<span>${fr}</span><span>Carta, Apple Pay, Google Pay, Revolut Pay, Klarna, Satispay o bonifico</span><span>Consulenza tecnica: +39 379 220 8055</span>`;
- $('#catnav').innerHTML=`<a href="#/">Tutti i prodotti</a>${cats.map(c=>`<div class="mm"><a href="#/categoria/${esc(c.slug)}">${esc(c.name)}</a><div class="mmp" data-c="${c.id}"></div></div>`).join('')}<a href="#/cerca/kit">Kit</a>`;
+ $('#catnav').innerHTML=`<a href="#/catalogo">Tutti i prodotti</a>${cats.map(c=>`<div class="mm"><a href="#/categoria/${esc(c.slug)}">${esc(c.name)}</a><div class="mmp" data-c="${c.id}"></div></div>`).join('')}<a href="#/cerca/kit">Kit</a>`;
  sb.from('products').select('name,slug,category_id').eq('active',true).order('name').then(({data})=>{(data||[]).forEach(p=>{const m=document.querySelector('.mmp[data-c="'+p.category_id+'"]');if(m)m.insertAdjacentHTML('beforeend',`<a href="#/prodotto/${esc(p.slug)}">${esc(p.name)}</a>`)});document.querySelectorAll('.mmp').forEach(m=>{const c=cats.find(x=>String(x.id)===m.dataset.c);if(!c)return;if(!m.children.length)m.closest('.mm').classList.add('nomm');else m.insertAdjacentHTML('beforeend',`<a class="va" href="#/categoria/${esc(c.slug)}">Vedi tutto →</a>`)})});
  window.addEventListener('hashchange',route);route()})();
 })();
