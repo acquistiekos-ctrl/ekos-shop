@@ -111,3 +111,5 @@ footer .fl{height:34px;filter:brightness(0) invert(1);margin-bottom:14px}
 @media(max-width:900px){.svc{grid-template-columns:1fr 1fr}footer .fg{grid-template-columns:1fr 1fr}.mmp{display:none!important}}
 @media(max-width:800px){.sbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;bottom:0;left:0;right:0;background:var(--ink);z-index:30}.sbar a{color:#fff;text-align:center;padding:14px 4px;font:500 11px Montserrat,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}body{padding-bottom:50px}.svc{grid-template-columns:1fr}}
 header.top .catnav .wrap{align-items:center;align-content:flex-start;row-gap:0;min-height:0}header.top .catnav .mm>a,header.top .catnav>.wrap>a{display:block}
+
+.legal{max-width:820px;margin:30px auto 50px;line-height:1.7;font-size:15px}.legal h1{margin-bottom:18px}.legal h2{font-size:17px;margin:26px 0 8px}.legal ul{padding-left:20px}.legal li{margin:6px 0}.legal .upd{margin-top:30px;font-size:12px;color:var(--mut)}.legal .crumb{font-size:12px;color:var(--mut);margin:0 0 8px}
