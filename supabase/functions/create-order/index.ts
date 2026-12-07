@@ -65,7 +65,7 @@ Deno.serve(async (req) => {
     }
     const site = Deno.env.get("SHOP_URL") || "https://shop.ekoscoatings.it";
     const p = new URLSearchParams({
-      mode: "payment", customer_email: b.email, client_reference_id: o.id,
+      mode: "payment", "payment_method_types[0]": "card", "payment_method_types[1]": "revolut_pay", customer_email: b.email, client_reference_id: o.id,
       success_url: `${site}/#/grazie/${o.number}`, cancel_url: `${site}/#/carrello`,
       "line_items[0][quantity]": "1", "line_items[0][price_data][currency]": "eur",
       "line_items[0][price_data][unit_amount]": String(Math.round(total * 100)),
