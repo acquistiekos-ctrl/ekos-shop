@@ -303,3 +303,12 @@ header.top nav .wl{position:relative}header.top nav #wn{font-style:normal;backgr
 .bim{height:110px;background:var(--soft);border-radius:8px;display:flex;align-items:center;justify-content:center}.bim img{max-width:80%;max-height:90%;object-fit:contain}
 .bi select{height:42px;font-size:13px;padding:0 8px}
 .bt{border:1px solid var(--k);border-radius:10px;padding:18px;display:flex;flex-direction:column;justify-content:center;gap:8px;background:var(--soft)}.bt b{font-size:24px;letter-spacing:-.02em}.bt small{color:var(--mut)}.bt .btn{width:100%}
+
+/* leggibilità: menu a tendina e campi sempre con testo scuro su fondo chiaro, anche con il browser in modalità scura */
+:root{color-scheme:light}
+select,input,textarea,option,optgroup{color:#111311;background-color:#fff}
+select option{color:#111311;background:#fff}
+select{appearance:auto}
+header.top .catnav .mmp a{display:block;color:#111311;font:500 13.5px/1.35 Montserrat,Arial,sans-serif;letter-spacing:0;text-transform:none;padding:9px 20px;border:0;white-space:normal}
+header.top .catnav .mmp a:hover{background:var(--soft);color:#111311;border:0}
+header.top .catnav .mmp .va{font-weight:700;border-top:1px solid var(--line);margin-top:6px;padding-top:12px}
