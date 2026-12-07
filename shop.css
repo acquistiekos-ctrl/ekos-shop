@@ -291,3 +291,15 @@ h1.lt{margin:0 0 20px}
 .di{flex:1;overflow:auto;padding:6px 22px}.d1{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
 .d1 img,.d1>span{width:60px;height:60px;object-fit:contain;background:var(--soft);border-radius:8px;flex:none}.d1>div{flex:1;font-size:13px;line-height:1.4}.d1 b{display:block;font-weight:600}.d1 small,.d1 em{display:block;color:var(--mut);font-style:normal}.d1 strong{font-size:14px}
 .df{padding:18px 22px;border-top:1px solid var(--line);display:grid;gap:10px}.df .btn{text-align:center}.df small{color:var(--mut);font-size:12px}.dt{display:flex;justify-content:space-between;font-size:16px}
+
+/* preferiti e abbinamenti */
+header.top nav .wl{position:relative}header.top nav #wn{font-style:normal;background:var(--k);color:#fff;border-radius:50%;min-width:18px;height:18px;line-height:18px;text-align:center;font-size:10px;font-weight:600;letter-spacing:0}
+.card .im{position:relative}.hrt{position:absolute;right:10px;top:10px;z-index:2;width:36px;height:36px;border-radius:50%;border:0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.14);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--k);transition:.15s}
+.hrt svg,.wbtn svg{fill:none;stroke:currentColor;stroke-width:1.7}.hrt:hover{transform:scale(1.08)}.hrt.on,.wbtn.on{color:#d6244a}.hrt.on svg,.wbtn.on svg{fill:currentColor}
+.wbtn{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:6px 0;font:600 13px Montserrat,Arial,sans-serif;color:var(--k);cursor:pointer;margin:6px 0 4px}
+.empty{padding:50px 0;max-width:520px}.empty p{margin:0 0 20px;color:var(--mut)}.wnote{font-size:12px;color:var(--mut);margin-top:24px}
+.bl{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;align-items:stretch}
+.bi{border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px}.bi .ck{margin:0}.bn{font-weight:600}
+.bim{height:110px;background:var(--soft);border-radius:8px;display:flex;align-items:center;justify-content:center}.bim img{max-width:80%;max-height:90%;object-fit:contain}
+.bi select{height:42px;font-size:13px;padding:0 8px}
+.bt{border:1px solid var(--k);border-radius:10px;padding:18px;display:flex;flex-direction:column;justify-content:center;gap:8px;background:var(--soft)}.bt b{font-size:24px;letter-spacing:-.02em}.bt small{color:var(--mut)}.bt .btn{width:100%}

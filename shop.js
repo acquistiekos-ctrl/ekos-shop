@@ -9,10 +9,14 @@ const cart={get(){try{return JSON.parse(localStorage.getItem('ekos_cart')||'[]')
  set(c){try{localStorage.setItem('ekos_cart',JSON.stringify(c))}catch(e){}this.badge()},
  badge(){$('#cartn').textContent=this.get().reduce((a,i)=>a+i.qty,0)},
  add(v,q){const c=this.get(),x=c.find(i=>i.id===v.id);x?x.qty=Math.min(x.qty+q,v.stock):c.push({id:v.id,qty:Math.min(q,v.stock),name:v.pname,label:v.label,price:v.price_net,slug:v.pslug,stock:v.stock,im:v.im});this.set(c)}};
+const wish={get(){try{return JSON.parse(localStorage.getItem('ekos_wish')||'[]')}catch(e){return[]}},has(id){return this.get().includes(id)},
+ toggle(id){let w=this.get();w=w.includes(id)?w.filter(x=>x!==id):[...w,id];try{localStorage.setItem('ekos_wish',JSON.stringify(w))}catch(e){}this.badge();return w.includes(id)},
+ badge(){const n=this.get().length,e=document.getElementById('wn');if(e){e.textContent=n;e.style.display=n?'':'none'}}};
 const QV={};
 const card=p=>{QV[p.id]=p;const vs=(p.variants||[]).filter(v=>v.price_net!=null),min=vs.length?Math.min(...vs.map(v=>v.price_net)):null,im=(p.images||[])[0],promo=vs.some(v=>v.compare_at);
- return `<a class="card" href="#/prodotto/${esc(p.slug)}"><div class="im">${p.is_new?'<span class="badge b1">Novità</span>':promo?'<span class="badge b2">Promo</span>':''}${im?`<img loading="lazy" src="${esc(img(im))}" alt="${esc(p.name)}">`:'<span class="noimg">EKOS<br>COATINGS</span>'}</div><div class="tx"><small class="cat">${esc(p.categories?.name||'')}</small><b>${esc(p.name)}</b><small>${esc(p.short_desc||'')}</small><div class="buy"><div class="price">${min!=null?`<span>da</span> ${eur(min)}<em> IVA incl.</em>`:'Prezzo su richiesta'}</div></div>${vs.length===1&&vs[0].stock>0?`<button class="qa" data-id="${esc(p.id)}">Aggiungi al carrello</button>`:`<span class="qa o">${min!=null?'Scegli confezione':'Scopri'}</span>`}</div></a>`};
+ return `<a class="card" href="#/prodotto/${esc(p.slug)}"><div class="im"><button type="button" class="hrt${wish.has(p.id)?' on':''}" data-w="${esc(p.id)}" aria-label="Aggiungi ai preferiti" title="Preferiti"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 20.5s-8-4.9-8-10.6A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.9c0 5.7-8 10.6-8 10.6z"/></svg></button>${p.is_new?'<span class="badge b1">Novità</span>':promo?'<span class="badge b2">Promo</span>':''}${im?`<img loading="lazy" src="${esc(img(im))}" alt="${esc(p.name)}">`:'<span class="noimg">EKOS<br>COATINGS</span>'}</div><div class="tx"><small class="cat">${esc(p.categories?.name||'')}</small><b>${esc(p.name)}</b><small>${esc(p.short_desc||'')}</small><div class="buy"><div class="price">${min!=null?`<span>da</span> ${eur(min)}<em> IVA incl.</em>`:'Prezzo su richiesta'}</div></div>${vs.length===1&&vs[0].stock>0?`<button class="qa" data-id="${esc(p.id)}">Aggiungi al carrello</button>`:`<span class="qa o">${min!=null?'Scegli confezione':'Scopri'}</span>`}</div></a>`};
 document.addEventListener('click',e=>{const b=e.target.closest('.qa[data-id]');if(!b)return;e.preventDefault();e.stopPropagation();const p=QV[b.dataset.id],v=(p.variants||[]).filter(x=>x.price_net!=null)[0];if(!v)return;cart.add({...v,pname:p.name,pslug:p.slug,im:(p.images||[])[0]||''},1);b.textContent='Aggiunto ✓';b.classList.add('ok');openDrawer();setTimeout(()=>{b.textContent='Aggiungi al carrello';b.classList.remove('ok')},1600)},true);
+document.addEventListener('click',e=>{const h=e.target.closest('[data-w]');if(!h)return;e.preventDefault();e.stopPropagation();const on=wish.toggle(h.dataset.w);document.querySelectorAll('[data-w="'+h.dataset.w+'"]').forEach(x=>{x.classList.toggle('on',on);if(x.dataset.t)x.querySelector('span').textContent=on?'Nei preferiti':'Aggiungi ai preferiti'});if(location.hash==='#/preferiti'&&!on)preferiti()},true);
 document.addEventListener('click',e=>{const a=e.target.closest('[data-sc]');if(!a)return;e.preventDefault();const t=document.getElementById(a.dataset.sc);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
 function openDrawer(){let d=document.getElementById('dr');if(!d){d=document.createElement('div');d.id='dr';d.innerHTML='<div class="dbg" data-x></div><aside class="dp" role="dialog" aria-label="Carrello"></aside>';document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target.closest('[data-x]'))d.classList.remove('on')});document.addEventListener('keydown',e=>{if(e.key==='Escape')d.classList.remove('on')})}
  const c=cart.get(),t=totals(c),n=c.reduce((a,i)=>a+i.qty,0),fs=parseFloat(S.free_shipping_over)||0,left=fs-(t.sub-t.d);
@@ -62,6 +66,26 @@ function listing(title,ps,o={}){
  const rd=()=>{const f=$('#flt');st.pr=(f.querySelector('[name=pr]:checked')||{}).value||'all';st.stock=!!f.stock?.checked;st.promo=!!f.promo?.checked;st.nw=!!f.nw?.checked;st.cat=new Set([...f.querySelectorAll('[name=cat]:checked')].map(x=>x.value));st.n=24;draw()};
  $('#flt').addEventListener('change',rd);$('#rst').onclick=()=>setTimeout(rd,0);
  $('#so').onchange=e=>{st.sort=e.target.value;draw()};$('#fb').onclick=()=>$('#flt').classList.toggle('open');draw()}
+async function preferiti(){
+ const ids=wish.get();
+ if(!ids.length)return app.innerHTML='<p class="bc"><a href="#/">Home</a> › Preferiti</p><h1 class="lt">I tuoi preferiti</h1><div class="empty"><p>Non hai ancora salvato nessun prodotto. Tocca il cuore su un prodotto per ritrovarlo qui.</p><a class="btn" href="#/catalogo">Sfoglia i prodotti</a></div>';
+ const {data:ps}=await sb.from('products').select(SEL).eq('active',true).in('id',ids).order('name');
+ listing('I tuoi preferiti',ps||[],{crumb:'Preferiti',cats:false});app.insertAdjacentHTML('beforeend','<p class="wnote">I preferiti sono salvati su questo dispositivo.</p>');document.title='Preferiti · EKOS Coatings'}
+async function bundleFor(p){
+ const box=document.getElementById('bundle');if(!box)return;
+ let ids=(p.pairs||[]).slice(0,3),title='Abbinamenti consigliati',sub='Completa il tuo acquisto';
+ if(!ids.length){const {data}=await sb.rpc('bought_together',{pid:p.id});ids=(data||[]).map(x=>x.product_id);title='Spesso acquistati insieme';sub='Scelti da altri clienti'}
+ if(!ids.length)return;
+ const {data:ps}=await sb.from('products').select(SEL).in('id',ids).eq('active',true);
+ const items=[p,...ids.map(i=>(ps||[]).find(x=>x.id===i)).filter(Boolean)].map(q=>({q,vs:(q.variants||[]).filter(v=>v.active&&v.price_net!=null&&v.stock>0).sort((a,b)=>a.position-b.position)})).filter(x=>x.vs.length);
+ if(items.length<2||items[0].q.id!==p.id)return;
+ box.innerHTML=`<section class="sec bnd"><div class="sh"><div><span class="ey">${sub}</span><h2>${title}</h2></div></div><div class="bl">${items.map((x,k)=>`<div class="bi"><label class="ck"><input type="checkbox" data-k="${k}" checked><span class="bn">${esc(x.q.name)}</span></label><div class="bim">${(x.q.images||[])[0]?`<img src="${esc(img(x.q.images[0]))}" alt="">`:''}</div><select data-v="${k}" aria-label="Confezione">${x.vs.map(v=>`<option value="${v.id}">${esc(v.label)} — ${eur(v.price_net)}</option>`).join('')}</select></div>`).join('')}<div class="bt"><small>Totale selezionati (IVA incl.)</small><b id="bsum"></b><button class="btn" id="badd">Aggiungi selezionati al carrello</button></div></div></section>`;
+ const cur=()=>items.map((x,k)=>{const on=box.querySelector(`[data-k="${k}"]`).checked,v=x.vs.find(y=>y.id===box.querySelector(`[data-v="${k}"]`).value);return{x,on,v}});
+ const sum=()=>{const c=cur().filter(i=>i.on);$('#bsum').textContent=eur(c.reduce((a,i)=>a+Number(i.v.price_net),0));$('#badd').disabled=!c.length};
+ const vs0=document.getElementById('vs'),s0=box.querySelector('[data-v="0"]');
+ if(vs0&&s0){if([...s0.options].some(o=>o.value===vs0.value))s0.value=vs0.value;vs0.addEventListener('change',()=>{if([...s0.options].some(o=>o.value===vs0.value)){s0.value=vs0.value;sum()}})}
+ box.addEventListener('change',sum);sum();
+ $('#badd').onclick=()=>{cur().filter(i=>i.on).forEach(i=>cart.add({...i.v,pname:i.x.q.name,pslug:i.x.q.slug,im:i.v.image||(i.x.q.images||[])[0]||''},1));openDrawer()}}
 async function category(slug){
  const c=cats.find(x=>x.slug===slug);if(!c)return app.innerHTML='<p>Categoria non trovata.</p>';
  const {data:ps}=await sb.from('products').select(SEL).eq('active',true).eq('category_id',c.id).order('name');
@@ -86,8 +110,8 @@ async function product(slug){
  <div id="pp" class="price" style="font-size:22px"></div><div id="av" style="font-size:13px;color:var(--mut)"></div>
  <div class="row"><input type="number" id="qty" min="1" value="1" aria-label="Quantità"><button class="btn" id="add">Aggiungi al carrello</button></div><div id="am"></div>`
  :`<div class="msg">Prezzo e disponibilità su richiesta. <a href="mailto:info@ekoscoatings.it?subject=Richiesta ${encodeURIComponent(p.name)}">Scrivici</a></div>`}
- <div class="dl">${p.tds_url?`<a href="${esc(img(p.tds_url))}" target="_blank" rel="noopener">Scheda tecnica (PDF)</a>`:''}${p.sds_url?`<a href="${esc(img(p.sds_url))}" target="_blank" rel="noopener">Scheda di sicurezza (PDF)</a>`:''}</div></div></div>
- <div id="tabs"></div>${p.long_desc?`<h2>Descrizione</h2><p>${esc(p.long_desc)}</p>`:''}${(p.features||[]).length?`<h2>Caratteristiche principali</h2>${li(p.features)}`:''}${(p.uses||[]).length?`<h2>Destinazioni d'uso</h2>${li(p.uses)}`:''}${(p.application||[]).length?`<h2>Modalità di applicazione</h2>${li(p.application)}`:''}`;
+ <button type="button" class="wbtn${wish.has(p.id)?' on':''}" data-w="${esc(p.id)}" data-t="1"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 20.5s-8-4.9-8-10.6A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.9c0 5.7-8 10.6-8 10.6z"/></svg><span>${wish.has(p.id)?'Nei preferiti':'Aggiungi ai preferiti'}</span></button><div class="dl">${p.tds_url?`<a href="${esc(img(p.tds_url))}" target="_blank" rel="noopener">Scheda tecnica (PDF)</a>`:''}${p.sds_url?`<a href="${esc(img(p.sds_url))}" target="_blank" rel="noopener">Scheda di sicurezza (PDF)</a>`:''}</div></div></div>
+ <div id="bundle"></div><div id="tabs"></div>${p.long_desc?`<h2>Descrizione</h2><p>${esc(p.long_desc)}</p>`:''}${(p.features||[]).length?`<h2>Caratteristiche principali</h2>${li(p.features)}`:''}${(p.uses||[]).length?`<h2>Destinazioni d'uso</h2>${li(p.uses)}`:''}${(p.application||[]).length?`<h2>Modalità di applicazione</h2>${li(p.application)}`:''}`;
  document.title=(p.seo_title||p.name+' · EKOS Coatings');
  relatedFor(p);
  let m=document.querySelector('meta[name=description]');if(m)m.content=p.seo_desc||p.short_desc||'';
@@ -98,7 +122,7 @@ async function product(slug){
  if(!buyable.length)return;
  const upd=()=>{const v=buyable.find(x=>x.id===$('#vs').value);if(v.image&&$('#mi'))$('#mi').src=img(v.image);$('#pp').innerHTML=(v.compare_at?`<s>${eur(v.compare_at)}</s>`:'')+eur(v.price_net)+' <small style="font-size:12px">IVA '+S.vat_rate+'% inclusa</small>';
   $('#av').textContent=v.stock>0?(v.stock>10?'Disponibile':'Disponibili: '+v.stock+' pz'):'Non disponibile';$('#add').disabled=v.stock<1;$('#qty').max=v.stock};
- $('#vs').onchange=upd;upd();
+ $('#vs').onchange=upd;upd();bundleFor(p);
  $('#add').onclick=()=>{const v=buyable.find(x=>x.id===$('#vs').value),q=Math.max(1,parseInt($('#qty').value)||1);cart.add({...v,pname:p.name,pslug:p.slug,im:v.image||ims[0]||''},q);$('#am').innerHTML='<div class="msg">Aggiunto al carrello. <a href="#/carrello">Vai al carrello</a></div>';openDrawer()}}
 async function relatedFor(p){if(!p.category_id)return;const {data}=await sb.from('products').select(SEL).eq('active',true).eq('category_id',p.category_id).neq('id',p.id).limit(4);
  if(data&&data.length&&app.querySelector('#tabs'))app.querySelector('#tabs').outerHTML=`<section class="sec"><div class="sh"><div><span class="ey">Dalla stessa categoria</span><h2>Potrebbe interessarti</h2></div></div><div class="grid">${data.map(card).join('')}</div></section>`;}
@@ -143,10 +167,10 @@ async function account(){const {data:{session}}=await sb.auth.getSession();
 function info(k){const L=(window.LEGAL||{})[k];if(!L)return home();document.title=L.t+' – EKOS Coatings';app.innerHTML=`<div class="legal"><p class="crumb"><a href="#/">Home</a> › ${esc(L.t)}</p><h1>${esc(L.t)}</h1>${L.h}</div>`}
 async function route(){
  if(!sb)return setup();const h=location.hash.replace(/^#\/?/,'').split('/'),[a,b]=h;window.scrollTo(0,0);
- try{if(!a)await home();else if(a==='categoria')await category(b);else if(a==='prodotto')await product(b);else if(a==='catalogo')await catalogo();else if(a==='cerca')await find(decodeURIComponent(b||''));else if(a==='carrello')cartPage();else if(a==='checkout')await checkout();else if(a==='grazie')thanks(b);else if(a==='account')await account();else if(a==='info')info(b);else await home()}
+ try{if(!a)await home();else if(a==='categoria')await category(b);else if(a==='prodotto')await product(b);else if(a==='catalogo')await catalogo();else if(a==='preferiti')await preferiti();else if(a==='cerca')await find(decodeURIComponent(b||''));else if(a==='carrello')cartPage();else if(a==='checkout')await checkout();else if(a==='grazie')thanks(b);else if(a==='account')await account();else if(a==='info')info(b);else await home()}
  catch(e){app.innerHTML='<div class="msg err" style="margin-top:30px">Errore di caricamento. Riprova più tardi.</div>';console.error(e)}}
 window.Shop={search(f){const q=f.q.value.trim();if(q)location.hash='#/cerca/'+encodeURIComponent(q);return false}};
-(async()=>{cart.badge();if(!sb)return setup();
+(async()=>{cart.badge();wish.badge();if(!sb)return setup();
  const [{data:st},{data:ct}]=await Promise.all([sb.from('settings').select('*'),sb.from('categories').select('*').order('position').order('name')]);
  (st||[]).forEach(x=>S[x.key]=x.value);cats=ct||[];
  const fr=S.free_shipping_over?`Spedizione gratuita oltre ${eur(S.free_shipping_over)}`:`Spedizione a tariffa fissa ${eur(S.shipping_flat)}`;
