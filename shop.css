@@ -314,3 +314,5 @@ header.top .catnav .mmp a:hover{background:var(--soft);color:#111311;border:0}
 header.top .catnav .mmp .va{font-weight:700;border-top:1px solid var(--line);margin-top:6px;padding-top:12px}
 
 .swg{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px;margin:8px 0 12px;max-width:460px}.swg button{padding:0;border:2px solid transparent;border-radius:6px;overflow:hidden;background:none;cursor:pointer;line-height:0;aspect-ratio:1}.swg button img{width:100%;height:100%;object-fit:cover}.swg button.on{border-color:var(--gd)}
+
+.pd .main img.plate{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover}
