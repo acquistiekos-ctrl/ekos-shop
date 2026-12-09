@@ -22,7 +22,8 @@ function openDrawer(){let d=document.getElementById('dr');if(!d){d=document.crea
  const c=cart.get(),t=totals(c),n=c.reduce((a,i)=>a+i.qty,0),fs=parseFloat(S.free_shipping_over)||0,left=fs-(t.sub-t.d);
  d.querySelector('.dp').innerHTML=`<div class="dh"><b>Carrello (${n})</b><button type="button" data-x aria-label="Chiudi">×</button></div>${fs?`<div class="dfs">${left>0?`Ti mancano <b>${eur(left)}</b> per la spedizione gratuita`:'<b>Spedizione gratuita</b> sul tuo ordine'}<span><i style="width:${Math.min(100,Math.max(0,(t.sub-t.d)/fs*100))}%"></i></span></div>`:''}<div class="di">${c.map(i=>`<div class="d1">${i.im?`<img src="${esc(img(i.im))}" alt="">`:'<span></span>'}<div><b>${esc(i.name)}</b><small>${esc(i.label)}</small><em>${i.qty} × ${eur(i.price)}</em></div><strong>${eur(i.qty*i.price)}</strong></div>`).join('')||'<p>Il carrello è vuoto.</p>'}</div><div class="df"><div class="dt"><span>Subtotale (IVA incl.)</span><b>${eur(t.sub)}</b></div><small>Spedizione e codice sconto al checkout.</small><a class="btn" href="#/checkout" data-x>Vai al checkout</a><a class="btn o" href="#/carrello" data-x>Vedi il carrello</a></div>`;
  d.classList.add('on')}
-const catsBar=cur=>`<div class="cats"><a href="#/" class="${!cur?'on':''}">Tutti</a>${cats.map(c=>`<a href="#/categoria/${esc(c.slug)}" class="${cur===c.slug?'on':''}">${esc(c.name)}</a>`).join('')}</div>`;
+const tops=()=>cats.filter(c=>!c.parent_id),cids=c=>[c.id,...cats.filter(x=>x.parent_id===c.id).map(x=>x.id)];
+const catsBar=cur=>`<div class="cats"><a href="#/" class="${!cur?'on':''}">Tutti</a>${tops().map(c=>`<a href="#/categoria/${esc(c.slug)}" class="${cur===c.slug?'on':''}">${esc(c.name)}</a>`).join('')}</div>`;
 const SEL='*,variants(*),categories(name,slug)';
 function setup(){app.innerHTML=`<div class="msg err" style="margin-top:30px"><b>Shop non ancora configurato.</b> Compila <code>config.js</code> con i dati del progetto Supabase (vedi README).</div>`}
 async function home(){
@@ -31,8 +32,8 @@ async function home(){
  const top=[...all.filter(p=>p.bestseller),...all.filter(p=>p.featured&&!p.bestseller),...all.filter(p=>buy(p)&&!p.bestseller&&!p.featured)].slice(0,8);
  const news=all.filter(p=>p.is_new),promo=all.filter(p=>(p.variants||[]).some(v=>v.compare_at));
  const blk=(t,a,sub,more)=>a.length?`<section class="sec"><div class="sh"><div><span class="ey">${sub}</span><h2>${t}</h2></div>${more?`<a class="all" href="${more}">Vedi tutto →</a>`:''}</div><div class="grid">${a.slice(0,8).map(card).join('')}</div></section>`:'';
- const tiles=cats.map(c=>{const k=all.filter(x=>x.category_id===c.id),p=k.find(x=>(x.images||[])[0]);return k.length?`<a class="ct" href="#/categoria/${esc(c.slug)}"><span class="ci">${p?`<img loading="lazy" src="${esc(img(p.images[0]))}" alt="">`:''}</span><b>${esc(c.name)}</b><small>${k.length} prodott${k.length===1?'o':'i'}</small><em>Acquista →</em></a>`:''}).join('');
- const rows=cats.map(c=>{const k=all.filter(x=>x.category_id===c.id);return k.length?blk(esc(c.name),k,'Gamma','#/categoria/'+c.slug):''}).join('');
+ const tiles=tops().map(c=>{const k=all.filter(x=>cids(c).includes(x.category_id)),p=k.find(x=>(x.images||[])[0]);return k.length?`<a class="ct" href="#/categoria/${esc(c.slug)}"><span class="ci">${p?`<img loading="lazy" src="${esc(img(p.images[0]))}" alt="">`:''}</span><b>${esc(c.name)}</b><small>${k.length} prodott${k.length===1?'o':'i'}</small><em>Acquista →</em></a>`:''}).join('');
+ const rows=tops().map(c=>{const k=all.filter(x=>cids(c).includes(x.category_id));return k.length?blk(esc(c.name),k,'Gamma','#/categoria/'+c.slug):''}).join('');
  const free=S.free_shipping_over?`Spedizione gratuita oltre ${eur(S.free_shipping_over)}`:`Spedizione ${eur(S.shipping_flat)}`;
  const hi=top.filter(p=>(p.images||[])[0]).slice(0,3).map(p=>`<a href="#/prodotto/${esc(p.slug)}" class="vp"><img src="${esc(img(p.images[0]))}" alt="${esc(p.name)}"></a>`).join('');
  app.innerHTML=`<section class="vh"><div class="vh1"><span class="tg">Ordina online</span><h1>Tutto per la posa<br>e la <em>finitura</em></h1><p>Microcementi, resine, pitture e impermeabilizzanti. Scegli la confezione, aggiungi al carrello e ricevi l'ordine in tutta Italia.</p><div class="cta"><a class="btn" href="#/" data-sc="top-seller">Acquista ora</a><a class="btn w" href="#/" data-sc="cat-tiles">Sfoglia le categorie</a></div>${hi?`<div class="vps">${hi}</div>`:''}</div>
@@ -88,8 +89,8 @@ async function bundleFor(p){
  $('#badd').onclick=()=>{cur().filter(i=>i.on).forEach(i=>cart.add({...i.v,pname:i.x.q.name,pslug:i.x.q.slug,im:i.v.image||(i.x.q.images||[])[0]||''},1));openDrawer()}}
 async function category(slug){
  const c=cats.find(x=>x.slug===slug);if(!c)return app.innerHTML='<p>Categoria non trovata.</p>';
- const {data:ps}=await sb.from('products').select(SEL).eq('active',true).eq('category_id',c.id).order('name');
- listing(c.name,ps||[],{cats:false});document.title=c.name+' · EKOS Coatings'}
+ const {data:ps}=await sb.from('products').select(SEL).eq('active',true).in('category_id',cids(c)).order('name');
+ listing(c.name,ps||[],{cats:false});{const ch=cats.filter(x=>x.parent_id===c.id);if(ch.length)app.insertAdjacentHTML('afterbegin',`<div class="cats" style="margin-top:18px">${ch.map(x=>`<a href="#/categoria/${esc(x.slug)}">${esc(x.name)}</a>`).join('')}</div>`)}document.title=c.name+' · EKOS Coatings'}
 async function catalogo(){
  const {data:ps}=await sb.from('products').select(SEL).eq('active',true).order('name');
  listing('Tutti i prodotti',ps||[]);document.title='Tutti i prodotti · EKOS Coatings'}
@@ -176,7 +177,7 @@ window.Shop={search(f){const q=f.q.value.trim();if(q)location.hash='#/cerca/'+en
  (st||[]).forEach(x=>S[x.key]=x.value);cats=ct||[];
  const fr=S.free_shipping_over?`Spedizione gratuita oltre ${eur(S.free_shipping_over)}`:`Spedizione a tariffa fissa ${eur(S.shipping_flat)}`;
  $('#ann').innerHTML=`<span>${fr}</span><span>Carta, Apple Pay, Google Pay, Revolut Pay, Klarna, Satispay o bonifico</span><span>Consulenza tecnica: +39 379 220 8055</span>`;
- $('#catnav').innerHTML=`<a href="#/catalogo">Tutti i prodotti</a>${cats.map(c=>`<div class="mm"><a href="#/categoria/${esc(c.slug)}">${esc(c.name)}</a><div class="mmp" data-c="${c.id}"></div></div>`).join('')}<a href="#/cerca/kit">Kit</a>`;
- sb.from('products').select('name,slug,category_id').eq('active',true).order('name').then(({data})=>{(data||[]).forEach(p=>{const m=document.querySelector('.mmp[data-c="'+p.category_id+'"]');if(m)m.insertAdjacentHTML('beforeend',`<a href="#/prodotto/${esc(p.slug)}">${esc(p.name)}</a>`)});document.querySelectorAll('.mmp').forEach(m=>{const c=cats.find(x=>String(x.id)===m.dataset.c);if(!c)return;if(!m.children.length)m.closest('.mm').classList.add('nomm');else m.insertAdjacentHTML('beforeend',`<a class="va" href="#/categoria/${esc(c.slug)}">Vedi tutto →</a>`)})});
+ $('#catnav').innerHTML=`<a href="#/catalogo">Tutti i prodotti</a>${tops().map(c=>{const ch=cats.filter(x=>x.parent_id===c.id);return `<div class="mm"><a href="#/categoria/${esc(c.slug)}">${esc(c.name)}</a><div class="mmp" data-c="${c.id}"${ch.length?' data-p="1"':''}>${ch.map(x=>`<a href="#/categoria/${esc(x.slug)}">${esc(x.name)}</a>`).join('')}${ch.length?`<a class="va" href="#/categoria/${esc(c.slug)}">Vedi tutto →</a>`:''}</div></div>`}).join('')}<a href="#/cerca/kit">Kit</a>`;
+ sb.from('products').select('name,slug,category_id').eq('active',true).order('name').then(({data})=>{(data||[]).forEach(p=>{const m=document.querySelector('.mmp[data-c="'+p.category_id+'"]');if(m)m.insertAdjacentHTML('beforeend',`<a href="#/prodotto/${esc(p.slug)}">${esc(p.name)}</a>`)});document.querySelectorAll('.mmp').forEach(m=>{if(m.dataset.p)return;const c=cats.find(x=>String(x.id)===m.dataset.c);if(!c)return;if(!m.children.length)m.closest('.mm').classList.add('nomm');else m.insertAdjacentHTML('beforeend',`<a class="va" href="#/categoria/${esc(c.slug)}">Vedi tutto →</a>`)})});
  window.addEventListener('hashchange',route);route()})();
 })();
