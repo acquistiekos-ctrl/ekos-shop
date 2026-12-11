@@ -337,6 +337,27 @@
   "tds_url": ""
  },
  {
+  "slug": "epofloor-2k-bs-300",
+  "name": "EpoFloor 2K BS 300",
+  "category": "Resine e rivestimenti",
+  "short_desc": "Rivestimento epossidico bicomponente per pavimenti: resina epossidica caricata colorata, per pavimentazioni continue.",
+  "long_desc": "Pavimento in resina epossidica caricata colorata. Sistema bicomponente ad alte prestazioni per la realizzazione di pavimentazioni continue, resistenti e durevoli. Colorabile in tinte RAL.",
+  "features": [
+   "Alta resistenza meccanica",
+   "Resistenza chimica",
+   "Idoneo al traffico intenso",
+   "Finitura continua e liscia",
+   "Colorabile in tinte RAL"
+  ],
+  "uses": [
+   "Pavimentazioni continue",
+   "Pavimenti soggetti a traffico intenso"
+  ],
+  "application": [],
+  "image": "img/epofloor.jpg",
+  "tds_url": ""
+ },
+ {
   "slug": "epo-repair",
   "name": "Epo Repair 2K",
   "category": "Resine e rivestimenti",
