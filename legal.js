@@ -57,14 +57,18 @@ window.LEGAL = {
 <ul><li>Dati di account: email, nome o ragione sociale, telefono, indirizzo, partita IVA e codice destinatario (se li inserisci).</li>
 <li>Dati degli ordini: prodotti acquistati, importi, indirizzi di spedizione e di fatturazione, note.</li>
 <li>Dati di pagamento: gestiti direttamente da Stripe; non conserviamo i numeri delle carte. Per i bonifici conserviamo gli estremi dell'ordine e della causale.</li>
-<li>Comunicazioni: le email che ci invii e quelle di servizio che ti inviamo (conferma registrazione, conferma ordine).</li></ul>
+<li>Comunicazioni: le email che ci invii e quelle di servizio che ti inviamo (conferma registrazione, conferma ordine).</li>
+<li>Candidature come distributore o rivenditore: dati inseriti nel modulo di ekoscoatings.it (ragione sociale, partita IVA, referente, email, telefono, località, tipologia e informazioni commerciali sull'attività).</li>
+<li>Dati di navigazione del sito ekoscoatings.it, solo se accetti i cookie di statistica: pagine visitate, durata, tipo di dispositivo e provenienza in forma aggregata, tramite Google Analytics (vedi sezione Cookie).</li></ul>
 <h2>Perché li trattiamo e su quale base</h2>
 <ul><li><b>Gestire la registrazione, gli ordini, i pagamenti, le spedizioni e l'assistenza</b> — esecuzione del contratto o di misure precontrattuali (art. 6.1.b GDPR).</li>
 <li><b>Adempiere agli obblighi fiscali, contabili e di legge</b> (fatturazione, conservazione dei documenti) — obbligo legale (art. 6.1.c).</li>
 <li><b>Sicurezza del sito e prevenzione di frodi o abusi</b> — legittimo interesse (art. 6.1.f).</li>
-<li><b>Comunicazioni commerciali:</b> non le inviamo senza il tuo consenso specifico (art. 6.1.a), che puoi revocare in ogni momento.</li></ul>
+<li><b>Valutare le candidature come distributore o rivenditore e rispondere alle richieste inviate dal modulo</b> — misure precontrattuali su richiesta dell'interessato (art. 6.1.b). I dati sono conservati per il tempo necessario alla valutazione e, se non nasce un rapporto commerciale, per al massimo 24 mesi.</li>
+<li><b>Statistiche di utilizzo del sito ekoscoatings.it</b> (Google Analytics tramite Google Tag Manager) — consenso (art. 6.1.a), prestato dal banner cookie e revocabile in ogni momento dal link "Preferenze cookie" nel piè di pagina.</li>
+<li><b>Comunicazioni commerciali:</b> non le inviamo senza il tuo consenso specifico (art. 6.1.a), che puoi revocare in ogni momento. Nel modulo distributori la casella è facoltativa.</li></ul>
 <h2>A chi comunichiamo i dati</h2>
-<p>Ai fornitori che ci aiutano a erogare il servizio, in qualità di responsabili del trattamento: Stripe (pagamenti), Resend (invio delle email di servizio), Supabase (database e autenticazione), i corrieri per le consegne, i consulenti fiscali e contabili. Alcuni di questi fornitori possono trattare i dati anche fuori dallo Spazio Economico Europeo, con le garanzie previste dal GDPR (decisioni di adeguatezza o clausole contrattuali standard). I dati non sono venduti a terzi.</p>
+<p>Ai fornitori che ci aiutano a erogare il servizio, in qualità di responsabili del trattamento: Stripe (pagamenti), Resend (invio delle email di servizio e delle notifiche delle candidature), Supabase (database e autenticazione), Google (statistiche del sito, solo con il tuo consenso), i corrieri per le consegne, i consulenti fiscali e contabili. Alcuni di questi fornitori possono trattare i dati anche fuori dallo Spazio Economico Europeo, con le garanzie previste dal GDPR (decisioni di adeguatezza o clausole contrattuali standard). I dati non sono venduti a terzi.</p>
 <h2>Per quanto tempo li conserviamo</h2>
 <p>I dati degli ordini e della fatturazione per 10 anni, come previsto dalla normativa fiscale e civilistica. I dati dell'account fino a quando non chiedi la cancellazione, salvi gli obblighi di conservazione di legge.</p>
 <h2>I tuoi diritti</h2>
@@ -79,7 +83,9 @@ window.LEGAL = {
 <li><b>Accesso all'account:</b> la sessione di accesso è mantenuta nel browser dopo il login.</li>
 <li><b>Pagamento:</b> quando paghi con carta o altri metodi sei portato sulla pagina sicura di Stripe, che può usare propri cookie tecnici e antifrode.</li></ul>
 <h2>Cosa non usiamo</h2>
-<p>Non utilizziamo cookie di profilazione, di marketing o di analisi statistica. Per questo motivo non è richiesto un banner di consenso. Se in futuro aggiungeremo strumenti di analisi o di marketing, ti chiederemo il consenso prima di attivarli.</p>
+<p>Su questo sito (shop.ekoscoatings.it) non utilizziamo cookie di profilazione, di marketing o di analisi statistica. Per questo motivo qui non è richiesto un banner di consenso.</p>
+<h2>Il sito vetrina ekoscoatings.it</h2>
+<p>Sul sito vetrina <a href="https://ekoscoatings.it/" target="_blank" rel="noopener">ekoscoatings.it</a> usiamo Google Analytics, tramite Google Tag Manager, per statistiche aggregate sull'uso del sito. Questi strumenti sono attivati <b>solo se premi "Accetta"</b> nel banner cookie; se rifiuti, non viene caricato nessuno strumento di statistica. La scelta è salvata nel tuo browser e puoi modificarla in ogni momento dal link "Preferenze cookie" nel piè di pagina. Google può trattare i dati anche fuori dallo Spazio Economico Europeo, con le garanzie previste dal GDPR. Per ulteriori informazioni vedi l'<a href="#/info/privacy">informativa sulla privacy</a>.</p>
 <h2>Font</h2>
 <p>Il sito carica il carattere tipografico Montserrat dal servizio Google Fonts: nella richiesta, Google riceve il tuo indirizzo IP.</p>
 <h2>Come cancellare i dati salvati</h2>
