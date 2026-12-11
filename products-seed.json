@@ -148,18 +148,6 @@
   "tds_url": ""
  },
  {
-  "slug": "materia",
-  "name": "Materia",
-  "category": "Malte decorative",
-  "short_desc": "Malta in pasta. La materia che prende forma.",
-  "long_desc": "Malta in pasta per superfici materiche.",
-  "features": [],
-  "uses": [],
-  "application": [],
-  "image": "img/materia_parete.jpg",
-  "tds_url": ""
- },
- {
   "slug": "ceramix",
   "name": "Ceramix",
   "category": "Prodotti complementari",
