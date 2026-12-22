@@ -35,6 +35,7 @@ window.LEGAL = {
 <h2>Diritto di recesso</h2>
 <p>Se acquisti come consumatore puoi recedere dal contratto entro <b>14 giorni</b> dal giorno in cui ricevi i prodotti (o l'ultimo di essi, se l'ordine è consegnato in più spedizioni), senza dover indicare il motivo.</p>
 <h2>Come esercitarlo</h2>
+<p><a class="btn" href="#/recesso">Recedi dal contratto qui</a></p>
 <p>Scrivi a <a href="mailto:info@ekoscoatings.it">info@ekoscoatings.it</a> (oppure alla PEC <a href="mailto:societaekos@pec.it">societaekos@pec.it</a>) indicando numero d'ordine, prodotti e la tua volontà di recedere. Puoi usare il modulo qui sotto, ma non è obbligatorio.</p>
 <h2>Restituzione dei prodotti</h2>
 <p>Dopo la comunicazione, restituisci i prodotti entro 14 giorni all'indirizzo che ti indicheremo, ben imballati, integri, nelle confezioni originali. Le spese di restituzione sono a carico del cliente. Il cliente risponde della diminuzione di valore dei prodotti dovuta a una manipolazione diversa da quella necessaria per verificarne natura e funzionamento.</p>
