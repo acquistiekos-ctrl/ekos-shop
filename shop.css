@@ -316,3 +316,10 @@ header.top .catnav .mmp .va{font-weight:700;border-top:1px solid var(--line);mar
 .swg{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px;margin:8px 0 12px;max-width:460px}.swg button{padding:0;border:2px solid transparent;border-radius:6px;overflow:hidden;background:none;cursor:pointer;line-height:0;aspect-ratio:1}.swg button img{width:100%;height:100%;object-fit:cover}.swg button.on{border-color:var(--gd)}
 
 .pd .main img.plate{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover}
+
+.cpk{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;max-height:260px;overflow:auto;border:1px solid var(--bd,#ddd);border-radius:8px;padding:8px;margin:8px 0}
+.cpk button{display:flex;align-items:center;gap:8px;padding:5px;border:2px solid transparent;border-radius:6px;background:none;cursor:pointer;text-align:left;font-size:12px;line-height:1.2}
+.cpk button i,.csel i{flex:none;width:30px;height:30px;border-radius:5px;border:1px solid rgba(0,0,0,.2);display:inline-block}
+.cpk button span{display:flex;flex-direction:column}.cpk button em{font-style:normal;color:var(--mut);font-size:11px}
+.cpk button.on{border-color:var(--gd)}.cpk button:hover{background:rgba(0,0,0,.04)}
+.csel{display:flex;align-items:center;gap:8px;margin:4px 0 6px;font-size:14px}
