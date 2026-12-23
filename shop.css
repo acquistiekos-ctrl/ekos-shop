@@ -348,3 +348,9 @@ header.top .catnav .mmp .va{font-weight:700;border-top:1px solid var(--line);mar
  .pd .row select{width:100%}
  .sh{flex-wrap:wrap;gap:6px}
 }
+@media(max-width:800px){
+ header.top>.wrap{height:auto!important;min-height:0!important;display:grid!important;grid-template-columns:1fr auto;align-items:center;gap:10px 12px;padding:10px 16px!important}
+ header.top>.wrap .search{grid-column:1/-1;order:3;max-width:none!important;width:100%}
+ header.top>.wrap .lg img{height:44px}
+ header.top>.wrap nav{gap:16px!important;margin:0!important}
+}
