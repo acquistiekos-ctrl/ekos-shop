@@ -5,7 +5,7 @@ const eur=n=>Number(n).toLocaleString('it-IT',{style:'currency',currency:'EUR'})
 const img=u=>!u?'':/^https?:/.test(u)?u:(C.SITE||'https://ekoscoatings.it')+'/'+u.replace(/^\//,'');
 const sb=C.SUPABASE_URL?supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY):null;
 let S={vat_rate:'22',shipping_flat:'9.99',free_shipping_over:''},cats=[];
-const CC={cromafug:['RAL','NCS'],microcoat:['NCS']};
+const CC={cromafug:['RAL','NCS'],microcoat:['RAL','NCS']};
 const cart={get(){try{return JSON.parse(localStorage.getItem('ekos_cart')||'[]')}catch(e){return[]}},
  set(c){try{localStorage.setItem('ekos_cart',JSON.stringify(c))}catch(e){}this.badge()},
  badge(){$('#cartn').textContent=this.get().reduce((a,i)=>a+i.qty,0)},
