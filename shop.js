@@ -135,7 +135,7 @@ function colorPicker(){const go=()=>{const C=window.EKOS_COLORS,sys=$('#csys'),q
   box.innerHTML=f.length?f.map(x=>`<button type="button" data-v="${esc(x.v)}" data-h="${x.h}" title="${esc(x.v)}"><i style="background:#${x.h}"></i><span>${esc(x.c)}${x.n?'<em>'+esc(x.n)+'</em>':''}</span></button>`).join(''):'<p style="margin:8px">Nessun colore trovato.</p>'};
  box.onclick=e=>{const b=e.target.closest('button[data-v]');if(!b)return;$('#col').value=b.dataset.v;$('#csel').innerHTML=`<i style="background:#${b.dataset.h}"></i><b>${esc(b.dataset.v)}</b>`;box.querySelectorAll('button.on').forEach(x=>x.classList.remove('on'));b.classList.add('on')};
  sys.onchange=()=>{q.value='';draw()};q.oninput=draw;draw()};
- if(window.EKOS_COLORS)return go();const sc=document.createElement('script');sc.src='colors.js?v=4';sc.onload=go;sc.onerror=()=>{$('#cpk').textContent='Impossibile caricare i colori, riprova.'};document.head.appendChild(sc)}
+ if(window.EKOS_COLORS)return go();const sc=document.createElement('script');sc.src='colors.js?v=5';sc.onload=go;sc.onerror=()=>{$('#cpk').textContent='Impossibile caricare i colori, riprova.'};document.head.appendChild(sc)}
 async function relatedFor(p){if(!p.category_id)return;const {data}=await sb.from('products').select(SEL).eq('active',true).eq('category_id',p.category_id).neq('id',p.id).limit(4);
  if(data&&data.length&&app.querySelector('#tabs'))app.querySelector('#tabs').outerHTML=`<section class="sec"><div class="sh"><div><span class="ey">Dalla stessa categoria</span><h2>Potrebbe interessarti</h2></div></div><div class="grid">${data.map(card).join('')}</div></section>`;}
 function totals(c,disc,pk){
