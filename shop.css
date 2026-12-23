@@ -325,3 +325,26 @@ header.top .catnav .mmp .va{font-weight:700;border-top:1px solid var(--line);mar
 .csel{display:flex;align-items:center;gap:8px;margin:4px 0 6px;font-size:14px}
 
 .cpk button.hl{grid-column:1/-1;border-color:var(--gd);background:rgba(134,206,209,.18)}.cpk button.hl em{color:var(--gd);font-weight:700}
+
+.lst.nf{display:block}
+
+/* ---- mobile (override finale) ---- */
+@media(max-width:640px){
+ body{padding-bottom:72px}
+ header.top .catnav .wrap{flex-wrap:nowrap!important;overflow-x:auto!important;justify-content:flex-start!important;white-space:nowrap;padding:0 8px!important;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ header.top .catnav .wrap::-webkit-scrollbar{display:none}
+ header.top .catnav .mm,header.top .catnav>.wrap>a{flex:none}
+ header.top .catnav a{white-space:nowrap;padding:11px 12px!important;font-size:10.5px!important}
+ .grid{grid-template-columns:1fr 1fr!important;gap:10px!important}
+ .card{border-radius:10px;border-width:1px}
+ .card .tx{padding:10px 10px 12px!important}
+ .card b{font-size:13px!important;line-height:1.3}
+ .card .cat{font-size:7.5px!important;margin-bottom:5px!important;letter-spacing:.16em!important}
+ .card .tx>small:not(.cat){display:none!important}
+ .card .price{font-size:16px!important}
+ .card .qa{padding:9px 6px!important;font-size:9.5px!important;letter-spacing:.08em!important;margin-top:8px!important}
+ .card .badge{left:8px;top:8px}
+ .pd select,.pd input[type=number]{max-width:100%}
+ .pd .row select{width:100%}
+ .sh{flex-wrap:wrap;gap:6px}
+}

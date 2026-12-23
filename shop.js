@@ -58,16 +58,10 @@ function listing(title,ps,o={}){
  const view=()=>ps.filter(p=>{if(st.stock&&!ok(p))return false;if(st.promo&&!pro(p))return false;if(st.nw&&!p.is_new)return false;if(st.cat.size&&!st.cat.has(p.category_id))return false;if(st.pr!=='all'){const m=mp(p);if(m==null||m<R[st.pr][0]||m>=R[st.pr][1])return false}return true}).sort(so[st.sort]);
  const catBox=o.cats!==false&&cs.length>1?`<fieldset><legend>Categoria</legend>${cs.map(([id,n])=>`<label class="ck"><input type="checkbox" name="cat" value="${esc(id)}"><span>${esc(n)}</span><i>${ps.filter(p=>p.category_id===id).length}</i></label>`).join('')}</fieldset>`:'';
  app.innerHTML=`<p class="bc"><a href="#/">Home</a> › ${esc(o.crumb||title)}</p><h1 class="lt">${esc(title)}</h1>
- <div class="lst"><form class="flt" id="flt" onsubmit="return false">${catBox}
- <fieldset><legend>Prezzo</legend>${Object.entries(RL).map(([k,l])=>`<label class="ck"><input type="radio" name="pr" value="${k}" ${k==='all'?'checked':''}><span>${l}</span></label>`).join('')}</fieldset>
- <fieldset><legend>Disponibilità e offerte</legend><label class="ck"><input type="checkbox" name="stock"><span>Solo disponibili</span></label><label class="ck"><input type="checkbox" name="promo"><span>In promozione</span></label><label class="ck"><input type="checkbox" name="nw"><span>Novità</span></label></fieldset>
- <button type="reset" class="rst" id="rst">Azzera filtri</button></form>
- <section><div class="lbar"><button type="button" class="btn o fbtn" id="fb">Filtri</button><span id="cnt"></span><label class="so">Ordina per <select id="so"><option value="name">Nome A–Z</option><option value="asc">Prezzo crescente</option><option value="desc">Prezzo decrescente</option><option value="nw">Novità</option></select></label></div>
+ <div class="lst nf"><section><div class="lbar"><span id="cnt"></span><label class="so">Ordina per <select id="so"><option value="name">Nome A–Z</option><option value="asc">Prezzo crescente</option><option value="desc">Prezzo decrescente</option><option value="nw">Novità</option></select></label></div>
  <div class="grid" id="lg"></div><div id="more" class="more"></div></section></div>`;
- const draw=()=>{const v=view();$('#cnt').textContent=v.length+(v.length===1?' prodotto':' prodotti');$('#lg').innerHTML=v.slice(0,st.n).map(card).join('')||'<p>Nessun prodotto con questi filtri.</p>';$('#more').innerHTML=v.length>st.n?`<button class="btn o" id="mb">Mostra altri (${v.length-st.n})</button>`:'';const m=$('#mb');if(m)m.onclick=()=>{st.n+=24;draw()}};
- const rd=()=>{const f=$('#flt');st.pr=(f.querySelector('[name=pr]:checked')||{}).value||'all';st.stock=!!f.stock?.checked;st.promo=!!f.promo?.checked;st.nw=!!f.nw?.checked;st.cat=new Set([...f.querySelectorAll('[name=cat]:checked')].map(x=>x.value));st.n=24;draw()};
- $('#flt').addEventListener('change',rd);$('#rst').onclick=()=>setTimeout(rd,0);
- $('#so').onchange=e=>{st.sort=e.target.value;draw()};$('#fb').onclick=()=>$('#flt').classList.toggle('open');draw()}
+ const draw=()=>{const v=view();$('#cnt').textContent=v.length+(v.length===1?' prodotto':' prodotti');$('#lg').innerHTML=v.slice(0,st.n).map(card).join('')||'<p>Nessun prodotto.</p>';$('#more').innerHTML=v.length>st.n?`<button class="btn o" id="mb">Mostra altri (${v.length-st.n})</button>`:'';const m=$('#mb');if(m)m.onclick=()=>{st.n+=24;draw()}};
+ $('#so').onchange=e=>{st.sort=e.target.value;draw()};draw()}
 async function preferiti(){
  const ids=wish.get();
  if(!ids.length)return app.innerHTML='<p class="bc"><a href="#/">Home</a> › Preferiti</p><h1 class="lt">I tuoi preferiti</h1><div class="empty"><p>Non hai ancora salvato nessun prodotto. Tocca il cuore su un prodotto per ritrovarlo qui.</p><a class="btn" href="#/catalogo">Sfoglia i prodotti</a></div>';
