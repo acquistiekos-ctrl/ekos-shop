@@ -323,3 +323,5 @@ header.top .catnav .mmp .va{font-weight:700;border-top:1px solid var(--line);mar
 .cpk button span{display:flex;flex-direction:column}.cpk button em{font-style:normal;color:var(--mut);font-size:11px}
 .cpk button.on{border-color:var(--gd)}.cpk button:hover{background:rgba(0,0,0,.04)}
 .csel{display:flex;align-items:center;gap:8px;margin:4px 0 6px;font-size:14px}
+
+.cpk button.hl{grid-column:1/-1;border-color:var(--gd);background:rgba(134,206,209,.18)}.cpk button.hl em{color:var(--gd);font-weight:700}
